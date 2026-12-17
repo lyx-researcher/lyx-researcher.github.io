@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeinCast · 全球中期天气预报中的气象场动态耦合 | 李宇轩</title>
+<meta name="description" content="预报一周后的气温，模型应当参考哪些高度的风和水汽？VeinCast 按区域为气象场建立有向图，保留已知的大气物理联系，再依据当时的天气形势补充连接、调整权重，每隔六小时更新一次预报。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="VeinCast · 全球中期天气预报中的气象场动态耦合 | 李宇轩">
+<meta property="og:description" content="预报一周后的气温，模型应当参考哪些高度的风和水汽？VeinCast 按区域为气象场建立有向图，保留已知的大气物理联系，再依据当时的天气形势补充连接、调整权重，每隔六小时更新一次预报。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader blue">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-veincast">← 研究首页</a>
+  <span>01 · VeinCast</span>
+  <a href="weathercraft.html">下一篇 · WeatherCraft →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">复杂耦合系统的 AI 建模　/　天气预报与极端事件</p>
+    <h1>VeinCast</h1>
+    <div class="byline"><span>CVPR 2027 · 在审</span><span>共同第一作者</span><a href="https://arxiv.org/abs/2608.09286" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a href="https://github.com/Zhisheng-researcher/VeinCast" target="_blank" rel="noopener noreferrer">代码 ↗</a></div>
+    <h2>全球中期天气预报中的气象场动态耦合</h2>
+    <p>预报一周后的气温，模型应当参考哪些高度的风和水汽？VeinCast 按区域为气象场建立有向图，保留已知的大气物理联系，再依据当时的天气形势补充连接、调整权重，每隔六小时更新一次预报。</p>
+    <div class="metrics"><div><b>69</b><small>ERA5 气象场</small></div><div><b>14 天</b><small>最长预报时效</small></div><div><b>16.1%</b><small>第 5 天 850 hPa 气温 RMSE 相对降幅</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大气象场编码、区域动态图和下一时刻预报"><img src="../assets/images/veincast-method.webp" alt="气象场编码、区域动态图和下一时刻预报"></button>
+    <figcaption>图 2 · 气象场编码、区域动态图和下一时刻预报（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>从不同高度的观测推演下一时刻的大气状态</h2>
+  <p class="contribution">作为共同第一作者，我研究气象场之间的连接如何随局部天气变化，并通过屏蔽特定连接，检验跨气压层的信息传递对中期预报的影响。</p>
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2a · 气象场编码</strong>
+          <button class="mini" data-zoom data-src="../assets/images/veincast-method.webp" data-label="图 2 · 气象场编码、区域动态图和下一时刻预报（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 气象场编码、区域动态图和下一时刻预报（第 4 页）">
+          <img src="../assets/images/veincast-method.webp" alt="气象场编码、区域动态图和下一时刻预报"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，辨认变量和高度" title="辨认变量和高度">01</button><button aria-label="第 2 步，为每个区域建立关系图" title="为每个区域建立关系图">02</button><button aria-label="第 3 步，融合局地和大尺度信息" title="融合局地和大尺度信息">03</button><button aria-label="第 4 步，把六小时后的预报作为下一次输入" title="把六小时后的预报作为下一次输入">04</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/veincast-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0.003,0.006,0.259,0.632" class="active">
+         <div class="story">
+          <span class="kicker">01 / 04　<span>图 2a · 气象场编码</span></span>
+          <h3>辨认变量和高度</h3><p>同样是温度，近地面与高空的含义不同。模型把 13 个气压层上的 5 类高空变量和 4 个地表变量分别编码，给每个气象场保留变量类别、气压层或地表标记。</p>
+         </div>
+        </article>
+<article data-box="0.263,0.005,0.519,0.632" class="">
+         <div class="story">
+          <span class="kicker">02 / 04　<span>图 2b · 区域动态图</span></span>
+          <h3>为每个区域建立关系图</h3><p>同一时刻，不同区域的水汽输送和风场结构可能很不一样。模型在每个局地窗口中保留物理先验指定的连接，再从其余候选中选出关联较强的气象场，依据当前状态给每条边分配权重。</p>
+         </div>
+        </article>
+<article data-box="0.523,0.006,0.773,0.631" class="">
+         <div class="story">
+          <span class="kicker">03 / 04　<span>图 2c · 空间注意力与跨场融合</span></span>
+          <h3>融合局地和大尺度信息</h3><p>模型根据邻近气象场传来的信息调整空间注意力，再参考各个气象场向其他节点传递信息的权重，汇总跨变量的共同特征。经过多尺度处理后，模型控制写回各气象场的信息量。</p>
+         </div>
+        </article>
+<article data-box="0.778,0.005,0.998,0.99" class="">
+         <div class="story">
+          <span class="kicker">04 / 04　<span>图 2d · 预报解码</span></span>
+          <h3>把六小时后的预报作为下一次输入</h3><p>解码时，每个目标气象场从相关气象场和共享特征中读取信息，预测未来六小时的变化量。把变化量加到当前状态上，就得到新的大气状态，可以继续逐步推演到第 14 天。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>预报时间拉长后，850 hPa 气温误差怎样变化？</button>
+<button><b>02</b>固定气象场之间的连接，会损失多少预报能力？</button>
+<button><b>03</b>训练中增加连续推演的步数，对长时效有帮助吗？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>预报时间拉长后，850 hPa 气温误差怎样变化？</h3><p>在 2020 年 ERA5 测试数据上，比较六种模型对 850 hPa 气温的预测。均方根误差（RMSE）越低，预测值越接近再分析资料。 · 表 2 · 第 6 页</p><h4>第 3 天　850 hPa 气温 RMSE</h4><p>FengWu 2.32 K，GraphCast 2.34 K，Pangu-Weather 2.10 K，ARROW 2.17 K，FuXi 2.95 K，VeinCast 1.85 K</p><p>在第 3 天，VeinCast 的气温误差为 1.85 K，与最接近的对照相差 0.25 K。</p><h4>第 5 天　850 hPa 气温 RMSE</h4><p>FengWu 3.28 K，GraphCast 3.66 K，Pangu-Weather 3.05 K，ARROW 3.11 K，FuXi 4.05 K，VeinCast 2.56 K</p><p>相较于误差最低的对照 Pangu-Weather，VeinCast 的 RMSE 减少 0.49 K，相对降低 16.1%。</p><h4>第 7 天　850 hPa 气温 RMSE</h4><p>FengWu 4.07 K，GraphCast 4.68 K，Pangu-Weather 3.89 K，ARROW 4.08 K，FuXi 4.70 K，VeinCast 3.30 K</p><p>预报延长至一周，两种误差最低的模型之间的差距增至 0.59 K。</p><h4>第 10 天　850 hPa 气温 RMSE</h4><p>FengWu 4.84 K，GraphCast 5.63 K，Pangu-Weather 4.72 K，ARROW 5.42 K，FuXi 5.27 K，VeinCast 4.07 K</p><p>第 10 天，VeinCast 的 RMSE 低于 Pangu-Weather 约 0.65 K，仍为六种模型中最低。</p><h4>第 14 天　850 hPa 气温 RMSE</h4><p>FengWu 5.42 K，GraphCast 6.21 K，Pangu-Weather 5.32 K，ARROW 7.51 K，FuXi 5.69 K，VeinCast 4.59 K</p><p>第 14 天的误差已明显高于第 3 天，但比该时效下误差最低的基线仍低 13.7%。</p><h3>固定气象场之间的连接，会损失多少预报能力？</h3><p>在 69 个气象场上比较结构消融结果。固定物理连边的模型仍可改变边权重，但不能随状态补充新连接。长时效统计仅覆盖第 7 天及以后。 · 表 3 · 第 6 页</p><h4>长时效误差　≥ 168 h · 归一化 RMSE</h4><p>移除编码图 0.97，固定物理连边 0.89，移除图条件融合 0.96，固定融合门控 0.89，加宽基线 0.95，完整模型 0.85</p><p>只保留预设连边时，误差为 0.89。允许模型按状态补充连接后，误差降至 0.85。</p><h4>长时效相关性　≥ 168 h · 距平相关系数 ACC</h4><p>移除编码图 0.447，固定物理连边 0.461，移除图条件融合 0.442，固定融合门控 0.481，加宽基线 0.399，完整模型 0.497</p><p>距平相关系数反映预报与实况相对气候平均值的偏离模式是否一致。移除图条件融合后，相关系数从 0.497 降至 0.442。</p><h4>全时效误差　归一化 RMSE</h4><p>移除编码图 0.73，固定物理连边 0.68，移除图条件融合 0.73，固定融合门控 0.69，加宽基线 0.73，完整模型 0.64</p><p>从气象场编码或跨场融合任一环节移除图信息，误差都从 0.64 升至 0.73。</p><h4>全时效相关性　距平相关系数 ACC</h4><p>移除编码图 0.616，固定物理连边 0.630，移除图条件融合 0.614，固定融合门控 0.632，加宽基线 0.576，完整模型 0.660</p><p>完整模型的 ACC 最高。按气象状态调节连接、按需控制特征写回，都有助于保留距平的空间分布。</p><h3>训练中增加连续推演的步数，对长时效有帮助吗？</h3><p>训练分三个阶段，依次连续推演 1、2、4 步，每一步对应 6 小时。对照不同阶段的模型，分别查看综合误差和距平相关系数。 · 表 1、表 4 · 第 5、7 页</p><h4>长时效相关性　≥ 168 h · 距平相关系数 ACC</h4><p>训练阶段一 0.455，训练阶段二 0.479，训练阶段三 0.497</p><p>一周及以上的预报中，后两个阶段的 ACC 都有所增加。第三阶段比第一阶段高 0.042。</p><h4>长时效误差　≥ 168 h · 归一化 RMSE</h4><p>训练阶段一 0.88，训练阶段二 0.88，训练阶段三 0.85</p><p>前两个阶段的误差在表中精度下相同。到第三阶段，归一化误差由 0.88 降至 0.85。</p><h4>全时效相关性　距平相关系数 ACC</h4><p>训练阶段一 0.624，训练阶段二 0.645，训练阶段三 0.660</p><p>三个训练阶段中，预报与实况的距平相关性逐步升高。</p><h4>全时效误差　归一化 RMSE</h4><p>训练阶段一 0.67，训练阶段二 0.67，训练阶段三 0.64</p><p>全时效误差的下降主要出现在连续推演 4 步的第三阶段。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 7 页</p>
+      <h3>图 4 · 天气状态如何改变连接权重</h3>
+      <p>左侧比较强水汽输送和强涡度条件下的边权变化。右侧固定模型参数，在覆盖四季的 96 次起报中移除不同连接。屏蔽垂直连接后，第 7 天受测的 11 个气象场归一化误差均上升。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 4 · 天气状态如何改变连接权重" aria-label="放大图 4 · 天气状态如何改变连接权重"><img src="../assets/images/veincast-case.webp" alt="图 4 · 天气状态如何改变连接权重" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case demo">
+  <div>
+    <p class="kicker">图 5 j–l　/　第 8 页</p>
+    <h3>第 7 天的水汽输送</h3>
+    <p>切换同一片北太平洋海域的再分析和两种预报。颜色表示 850 hPa 比湿，箭头表示水汽通量。沿着湿度较高的区域，比较水汽输送带的位置与走向。</p>
+    <div class="steps" data-images="v0,v1,v2"><button>ERA5 再分析</button><button aria-pressed="true">VeinCast</button><button>静态图对照</button></div>
+  </div>
+  <div>
+    <img id="mapimage" alt="VeinCast 的 850 hPa 比湿和水汽通量" src="../assets/images/v1.png" loading="lazy">
+    <div class="scale"><span>比湿（g/kg）</span><span class="keyscale"><img alt="比湿色标" src="../assets/images/vlegend.png"><span>0</span><span>4</span><span>8</span><span>12</span></span></div>
+  </div>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>在相同的数据划分下，动态图模型改善了多时效气温预报。屏蔽跨层连接后，不同气象场的误差普遍上升，说明模型确实利用了垂直结构。图中的权重反映模型使用信息的方式，物理因果关系还需要独立检验。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>VeinCast</h2><span>CVPR 2027 · 在审　·　共同第一作者</span></div>
+    <div>
+      <h3 lang="en">VeinCast: Learning to Couple Atmospheric Fields for Global Medium-Range Weather Forecasting</h3>
+      <p class="authorlist" lang="en">Z. Chen, <b>Y. Li</b><sup>†</sup>, J. Li, T. Ren, K. Li, F. Xu, Y. Gao, H. Wu, J. Du, K. Wang, B. An</p>
+      <small>† 共同第一作者</small>
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2608.09286" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="https://github.com/Zhisheng-researcher/VeinCast" target="_blank" rel="noopener noreferrer">代码 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="../index.html#coupled">← 全部研究</a> <a href="weathercraft.html">下一篇 · WeatherCraft →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"预报时间拉长后，850 hPa 气温误差怎样变化？","intro":"在 2020 年 ERA5 测试数据上，比较六种模型对 850 hPa 气温的预测。均方根误差（RMSE）越低，预测值越接近再分析资料。","source":"表 2 · 第 6 页","views":[{"name":"第 3 天","metric":"850 hPa 气温 RMSE","direction":"down","rows":[["FengWu",2.32],["GraphCast",2.34],["Pangu-Weather",2.1],["ARROW",2.17],["FuXi",2.95],["VeinCast",1.85]],"unit":" K","decimals":2,"read":"在第 3 天，VeinCast 的气温误差为 1.85 K，与最接近的对照相差 0.25 K。"},{"name":"第 5 天","metric":"850 hPa 气温 RMSE","direction":"down","rows":[["FengWu",3.28],["GraphCast",3.66],["Pangu-Weather",3.05],["ARROW",3.11],["FuXi",4.05],["VeinCast",2.56]],"unit":" K","decimals":2,"read":"相较于误差最低的对照 Pangu-Weather，VeinCast 的 RMSE 减少 0.49 K，相对降低 16.1%。"},{"name":"第 7 天","metric":"850 hPa 气温 RMSE","direction":"down","rows":[["FengWu",4.07],["GraphCast",4.68],["Pangu-Weather",3.89],["ARROW",4.08],["FuXi",4.7],["VeinCast",3.3]],"unit":" K","decimals":2,"read":"预报延长至一周，两种误差最低的模型之间的差距增至 0.59 K。"},{"name":"第 10 天","metric":"850 hPa 气温 RMSE","direction":"down","rows":[["FengWu",4.84],["GraphCast",5.63],["Pangu-Weather",4.72],["ARROW",5.42],["FuXi",5.27],["VeinCast",4.07]],"unit":" K","decimals":2,"read":"第 10 天，VeinCast 的 RMSE 低于 Pangu-Weather 约 0.65 K，仍为六种模型中最低。"},{"name":"第 14 天","metric":"850 hPa 气温 RMSE","direction":"down","rows":[["FengWu",5.42],["GraphCast",6.21],["Pangu-Weather",5.32],["ARROW",7.51],["FuXi",5.69],["VeinCast",4.59]],"unit":" K","decimals":2,"read":"第 14 天的误差已明显高于第 3 天，但比该时效下误差最低的基线仍低 13.7%。"}],"initial":1},{"heading":"固定气象场之间的连接，会损失多少预报能力？","intro":"在 69 个气象场上比较结构消融结果。固定物理连边的模型仍可改变边权重，但不能随状态补充新连接。长时效统计仅覆盖第 7 天及以后。","source":"表 3 · 第 6 页","views":[{"name":"长时效误差","metric":"≥ 168 h · 归一化 RMSE","direction":"down","rows":[["移除编码图",0.97],["固定物理连边",0.89],["移除图条件融合",0.96],["固定融合门控",0.89],["加宽基线",0.95],["完整模型",0.85]],"unit":"","decimals":2,"read":"只保留预设连边时，误差为 0.89。允许模型按状态补充连接后，误差降至 0.85。"},{"name":"长时效相关性","metric":"≥ 168 h · 距平相关系数 ACC","direction":"up","rows":[["移除编码图",0.447],["固定物理连边",0.461],["移除图条件融合",0.442],["固定融合门控",0.481],["加宽基线",0.399],["完整模型",0.497]],"unit":"","decimals":3,"read":"距平相关系数反映预报与实况相对气候平均值的偏离模式是否一致。移除图条件融合后，相关系数从 0.497 降至 0.442。"},{"name":"全时效误差","metric":"归一化 RMSE","direction":"down","rows":[["移除编码图",0.73],["固定物理连边",0.68],["移除图条件融合",0.73],["固定融合门控",0.69],["加宽基线",0.73],["完整模型",0.64]],"unit":"","decimals":2,"read":"从气象场编码或跨场融合任一环节移除图信息，误差都从 0.64 升至 0.73。"},{"name":"全时效相关性","metric":"距平相关系数 ACC","direction":"up","rows":[["移除编码图",0.616],["固定物理连边",0.63],["移除图条件融合",0.614],["固定融合门控",0.632],["加宽基线",0.576],["完整模型",0.66]],"unit":"","decimals":3,"read":"完整模型的 ACC 最高。按气象状态调节连接、按需控制特征写回，都有助于保留距平的空间分布。"}]},{"heading":"训练中增加连续推演的步数，对长时效有帮助吗？","intro":"训练分三个阶段，依次连续推演 1、2、4 步，每一步对应 6 小时。对照不同阶段的模型，分别查看综合误差和距平相关系数。","source":"表 1、表 4 · 第 5、7 页","views":[{"name":"长时效相关性","metric":"≥ 168 h · 距平相关系数 ACC","direction":"up","rows":[["训练阶段一",0.455],["训练阶段二",0.479],["训练阶段三",0.497]],"unit":"","decimals":3,"read":"一周及以上的预报中，后两个阶段的 ACC 都有所增加。第三阶段比第一阶段高 0.042。"},{"name":"长时效误差","metric":"≥ 168 h · 归一化 RMSE","direction":"down","rows":[["训练阶段一",0.88],["训练阶段二",0.88],["训练阶段三",0.85]],"unit":"","decimals":2,"read":"前两个阶段的误差在表中精度下相同。到第三阶段，归一化误差由 0.88 降至 0.85。"},{"name":"全时效相关性","metric":"距平相关系数 ACC","direction":"up","rows":[["训练阶段一",0.624],["训练阶段二",0.645],["训练阶段三",0.66]],"unit":"","decimals":3,"read":"三个训练阶段中，预报与实况的距平相关性逐步升高。"},{"name":"全时效误差","metric":"归一化 RMSE","direction":"down","rows":[["训练阶段一",0.67],["训练阶段二",0.67],["训练阶段三",0.64]],"unit":"","decimals":2,"read":"全时效误差的下降主要出现在连续推演 4 步的第三阶段。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row current" aria-current="page" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

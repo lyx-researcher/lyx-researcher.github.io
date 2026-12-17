@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think2Listen · 围绕候选答案主动追问音频证据 | 李宇轩</title>
+<meta name="description" content="要从一段录音辨认口音，追问“这是什么口音”可能只会得到另一个猜测。Think2Listen 学习针对词尾发音等可听见的线索提问，再根据新证据判断何时作答。训练时还会追踪哪一次追问让模型排除了正确选项。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="Think2Listen · 围绕候选答案主动追问音频证据 | 李宇轩">
+<meta property="og:description" content="要从一段录音辨认口音，追问“这是什么口音”可能只会得到另一个猜测。Think2Listen 学习针对词尾发音等可听见的线索提问，再根据新证据判断何时作答。训练时还会追踪哪一次追问让模型排除了正确选项。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader red">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-think2listen">← 研究首页</a>
+  <span>08 · Think2Listen</span>
+  <a href="echodistill.html">下一篇 · EchoDistill →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">智能体与交互　/　主动获取音频证据</p>
+    <h1>Think2Listen</h1>
+    <div class="byline"><span>ICLR 2027 · 在审</span><span>合作作者</span></div>
+    <h2>围绕候选答案主动追问音频证据</h2>
+    <p>要从一段录音辨认口音，追问“这是什么口音”可能只会得到另一个猜测。Think2Listen 学习针对词尾发音等可听见的线索提问，再根据新证据判断何时作答。训练时还会追踪哪一次追问让模型排除了正确选项。</p>
+    <div class="metrics"><div><b>1,770</b><small>策略训练样本</small></div><div><b>69.25%</b><small>MMAR 总体准确率</small></div><div><b>76.00%</b><small>MMAU test-mini 总体准确率</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大音频证据获取、候选判断更新和策略学习"><img src="../assets/images/think2listen-method.webp" alt="音频证据获取、候选判断更新和策略学习"></button>
+    <figcaption>图 3 · 音频证据获取、候选判断更新和策略学习（第 5 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>教智能体听出差别，也学会适时作答</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 3 · 选择动作</strong>
+          <button class="mini" data-zoom data-src="../assets/images/think2listen-method.webp" data-label="图 3 · 音频证据获取、候选判断更新和策略学习（第 5 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 3 · 音频证据获取、候选判断更新和策略学习（第 5 页）">
+          <img src="../assets/images/think2listen-method.webp" alt="音频证据获取、候选判断更新和策略学习"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，确定还缺哪条线索" title="确定还缺哪条线索">01</button><button aria-label="第 2 步，带着问题重听原声" title="带着问题重听原声">02</button><button aria-label="第 3 步，还原候选项的变化" title="还原候选项的变化">03</button><button aria-label="第 4 步，识别误导性的反馈" title="识别误导性的反馈">04</button><button aria-label="第 5 步，比较同一问题的多次尝试" title="比较同一问题的多次尝试">05</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/think2listen-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0.07,0.36,0.38" class="active">
+         <div class="story">
+          <span class="kicker">01 / 05　<span>图 3 · 选择动作</span></span>
+          <h3>确定还缺哪条线索</h3><p>初始描述只说录音清晰，几个口音选项仍难以区分。以 Qwen3.5-9B 初始化的策略模型读取题目、候选项、历史对话和剩余预算，每一步都可以选择继续追问或提交答案。</p>
+         </div>
+        </article>
+<article data-box="0.366,0.035,0.826,0.38" class="">
+         <div class="story">
+          <span class="kicker">02 / 05　<span>图 3 · 回听与反馈</span></span>
+          <h3>带着问题重听原声</h3><p>策略可以问“词尾的 /r/ 清楚吗”。每次提问，Qwen3-Omni 都会重新读取原始录音，把听到的线索写成文字。策略结合这条反馈重新比较候选项，最多可额外提问四次。</p>
+         </div>
+        </article>
+<article data-box="0,0.45,0.268,0.91" class="">
+         <div class="story">
+          <span class="kicker">03 / 05　<span>图 3 · 状态还原</span></span>
+          <h3>还原候选项的变化</h3><p>训练时，另一个模型 Qwen3.6-27B 在看不到标准答案的条件下，依据提问、反馈和上下文还原追问前后的候选集合。随后检查排除项与保留项能否对应，无法确定的变化单独标记。</p>
+         </div>
+        </article>
+<article data-box="0.27,0.45,0.658,0.91" class="">
+         <div class="story">
+          <span class="kicker">04 / 05　<span>图 3 · 过程评价</span></span>
+          <h3>识别误导性的反馈</h3><p>训练阶段再引入标准答案。若听完反馈后把正确选项排除，即使候选只剩一个，也记录为误导。若正确项仍在，只是还有其他选项未排除，就保留这种不确定性，两类过程分别计分。</p>
+         </div>
+        </article>
+<article data-box="0.66,0.45,0.98,0.91" class="">
+         <div class="story">
+          <span class="kicker">05 / 05　<span>图 3 · 策略更新</span></span>
+          <h3>比较同一问题的多次尝试</h3><p>对同一道题尝试不同提问与作答路径。结合最终答案和候选项变化校准回报，在组内比较各条路径的表现，再更新策略，让模型同时学习追问哪些声音特征、证据何时足够。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>哪些音频任务受益最多？</button>
+<button><b>02</b>训练后，模型会反复追问吗？</button>
+<button><b>03</b>多听一次和有针对性地提问，效果有何不同？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>哪些音频任务受益最多？</h3><p>对照端到端音频模型和音频智能体，比较 MMAR、MMAU test-mini 的整体准确率与后者的三个子类别。Think2Listen 的总体结果取五轮评测均值。 · 表 1 · 第 7 页</p><h4>MMAR　总体准确率</h4><p>Gemini 2.5 Flash 67.07%，Qwen3-Omni 66.07%，MiMo-Audio 61.70%，AudioToolAgent 65.90%，Think2Listen 69.25%</p><p>在多步音频推理上，Think2Listen 比 Gemini 2.5 Flash 高 2.18 个百分点，比 AudioToolAgent 高 3.35 个百分点。</p><h4>MMAU　总体准确率</h4><p>Gemini 2.5 Flash 71.80%，Qwen3-Omni 74.18%，MiMo-Audio 74.70%，AudioToolAgent 74.30%，Think2Listen 76.00%</p><p>在 MMAU test-mini 上，总体准确率比 MiMo-Audio 高 1.30 个百分点。</p><h4>语音　MMAU 语音准确率</h4><p>Gemini 2.5 Flash 76.58%，Qwen3-Omni 74.10%，MiMo-Audio 68.17%，AudioToolAgent 75.08%，Think2Listen 82.22%</p><p>语音是优势最明显的类别。准确率达到 82.22%，比 Gemini 2.5 Flash 高 5.64 个百分点。</p><h4>声音　MMAU 声音准确率</h4><p>Gemini 2.5 Flash 73.27%，Qwen3-Omni 78.72%，MiMo-Audio 81.68%，AudioToolAgent 78.38%，Think2Listen 74.63%</p><p>声音子项低于 MiMo-Audio 7.05 个百分点，整体优势没有延伸到这一类别。</p><h4>音乐　MMAU 音乐准确率</h4><p>Gemini 2.5 Flash 65.57%，Qwen3-Omni 71.00%，MiMo-Audio 74.25%，AudioToolAgent 69.46%，Think2Listen 70.97%</p><p>音乐子项和 Qwen3-Omni 接近，低于 MiMo-Audio 3.28 个百分点。</p><h3>训练后，模型会反复追问吗？</h3><p>在 MMSU 上为训练前后的模型提供相同的初始音频描述，允许每道题额外提问四次。观察模型自主决定何时追问、何时停止时的行为。 · 图 4a、正文第 5.3 节 · 第 8 页</p><h4>直接作答　未追问的问题占比</h4><p>训练前 64.49%，训练后 41.22%</p><p>训练后，直接作答的问题占比下降 23.27 个百分点。</p><h4>追问一次　恰好追问一次的问题占比</h4><p>训练前 31.84%，训练后 53.47%</p><p>训练后超过一半的问题只补问一次。平均每题额外提问仍不足一次。</p><h4>作答表现　含无效作答的总体准确率</h4><p>训练前 64.08%，训练后 68.98%</p><p>计入无效作答后，总体准确率提高 4.90 个百分点。这组对比包含策略训练带来的全部行为变化。</p><h3>多听一次和有针对性地提问，效果有何不同？</h3><p>在固定的 MMSU 样本上比较四套完整交互策略，包括提问和后续作答。Pass@1 衡量单次尝试的正确率，不能把策略间的差距全部归因于问题措辞。 · 图 5a、第 5.4 节 · 第 8–9 页</p><h4>推理　推理任务 Pass@1</h4><p>不追问 42.35%，通用描述 50.78%，未训练策略 51.17%，学习后的策略 53.33%</p><p>补充一段通用描述就能带来 8.43 个百分点的提升。学习后的策略又比通用描述高 2.55 个百分点。</p><h4>感知　感知任务 Pass@1</h4><p>不追问 35.43%，通用描述 35.69%，未训练策略 37.93%，学习后的策略 41.29%</p><p>通用描述只提高 0.26 个百分点。学习后的策略比通用描述高 5.60 个百分点，比未训练策略高 3.36 个百分点。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 2 页</p>
+      <h3>图 1 · 一次追问如何把四个选项缩到一个？</h3>
+      <p>直接询问口音时，模型误选美国。改问几个词中的 /r/ 和 boroughs 的元音后，智能体先保留南非与美国，再依据元音特征选出南非。两条线索来自同一次追问。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 1 · 一次追问如何把四个选项缩到一个？" aria-label="放大图 1 · 一次追问如何把四个选项缩到一个？"><img src="../assets/images/think2listen-case.webp" alt="图 1 · 一次追问如何把四个选项缩到一个？" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  
+  <div class="conclusion"><b>结论</b><p>在 MMSU 的感知题中，额外听一段通用描述带来的提升很小，学习提问与修正答案的策略更有效。分项结果也显示，Think2Listen 在语音上优势突出，音乐和一般声音识别仍有提升空间。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>Think2Listen</h2><span>ICLR 2027 · 在审　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">Think2Listen: Evidence-Centric Learning for Agentic Audio Understanding with LALMs</h3>
+      <p class="authorlist" lang="en">J. Wang, L. Lin, K. Luo, W. Wang, <b>Y. Li</b>, Z. Han, G. Zhang, J. Wu, Y. Guo, K. Wang</p>
+      
+      <div class="actions"><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="memprism.html">← 上一篇 · MemPrism</a> <a href="echodistill.html">下一篇 · EchoDistill →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"哪些音频任务受益最多？","intro":"对照端到端音频模型和音频智能体，比较 MMAR、MMAU test-mini 的整体准确率与后者的三个子类别。Think2Listen 的总体结果取五轮评测均值。","source":"表 1 · 第 7 页","views":[{"name":"MMAR","metric":"总体准确率","direction":"up","rows":[["Gemini 2.5 Flash",67.07],["Qwen3-Omni",66.07],["MiMo-Audio",61.7],["AudioToolAgent",65.9],["Think2Listen",69.25]],"unit":"%","decimals":2,"read":"在多步音频推理上，Think2Listen 比 Gemini 2.5 Flash 高 2.18 个百分点，比 AudioToolAgent 高 3.35 个百分点。"},{"name":"MMAU","metric":"总体准确率","direction":"up","rows":[["Gemini 2.5 Flash",71.8],["Qwen3-Omni",74.18],["MiMo-Audio",74.7],["AudioToolAgent",74.3],["Think2Listen",76]],"unit":"%","decimals":2,"read":"在 MMAU test-mini 上，总体准确率比 MiMo-Audio 高 1.30 个百分点。"},{"name":"语音","metric":"MMAU 语音准确率","direction":"up","rows":[["Gemini 2.5 Flash",76.58],["Qwen3-Omni",74.1],["MiMo-Audio",68.17],["AudioToolAgent",75.08],["Think2Listen",82.22]],"unit":"%","decimals":2,"read":"语音是优势最明显的类别。准确率达到 82.22%，比 Gemini 2.5 Flash 高 5.64 个百分点。"},{"name":"声音","metric":"MMAU 声音准确率","direction":"up","rows":[["Gemini 2.5 Flash",73.27],["Qwen3-Omni",78.72],["MiMo-Audio",81.68],["AudioToolAgent",78.38],["Think2Listen",74.63]],"unit":"%","decimals":2,"read":"声音子项低于 MiMo-Audio 7.05 个百分点，整体优势没有延伸到这一类别。"},{"name":"音乐","metric":"MMAU 音乐准确率","direction":"up","rows":[["Gemini 2.5 Flash",65.57],["Qwen3-Omni",71],["MiMo-Audio",74.25],["AudioToolAgent",69.46],["Think2Listen",70.97]],"unit":"%","decimals":2,"read":"音乐子项和 Qwen3-Omni 接近，低于 MiMo-Audio 3.28 个百分点。"}]},{"heading":"训练后，模型会反复追问吗？","intro":"在 MMSU 上为训练前后的模型提供相同的初始音频描述，允许每道题额外提问四次。观察模型自主决定何时追问、何时停止时的行为。","source":"图 4a、正文第 5.3 节 · 第 8 页","views":[{"name":"直接作答","metric":"未追问的问题占比","direction":"neutral","rows":[["训练前",64.49],["训练后",41.22]],"unit":"%","decimals":2,"read":"训练后，直接作答的问题占比下降 23.27 个百分点。"},{"name":"追问一次","metric":"恰好追问一次的问题占比","direction":"neutral","rows":[["训练前",31.84],["训练后",53.47]],"unit":"%","decimals":2,"read":"训练后超过一半的问题只补问一次。平均每题额外提问仍不足一次。"},{"name":"作答表现","metric":"含无效作答的总体准确率","direction":"up","rows":[["训练前",64.08],["训练后",68.98]],"unit":"%","decimals":2,"read":"计入无效作答后，总体准确率提高 4.90 个百分点。这组对比包含策略训练带来的全部行为变化。"}]},{"heading":"多听一次和有针对性地提问，效果有何不同？","intro":"在固定的 MMSU 样本上比较四套完整交互策略，包括提问和后续作答。Pass@1 衡量单次尝试的正确率，不能把策略间的差距全部归因于问题措辞。","source":"图 5a、第 5.4 节 · 第 8–9 页","views":[{"name":"推理","metric":"推理任务 Pass@1","direction":"up","rows":[["不追问",42.35],["通用描述",50.78],["未训练策略",51.17],["学习后的策略",53.33]],"unit":"%","decimals":2,"read":"补充一段通用描述就能带来 8.43 个百分点的提升。学习后的策略又比通用描述高 2.55 个百分点。"},{"name":"感知","metric":"感知任务 Pass@1","direction":"up","rows":[["不追问",35.43],["通用描述",35.69],["未训练策略",37.93],["学习后的策略",41.29]],"unit":"%","decimals":2,"read":"通用描述只提高 0.26 个百分点。学习后的策略比通用描述高 5.60 个百分点，比未训练策略高 3.36 个百分点。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row current" aria-current="page" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

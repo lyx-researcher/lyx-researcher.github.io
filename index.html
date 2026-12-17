@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李宇轩 Yuxuan Li · 研究成果</title>
+<meta name="description" content="李宇轩，中国科学院大学博士研究生。研究复杂耦合系统的 AI 建模、智能体交互评测与强化学习。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="李宇轩 Yuxuan Li · 研究成果">
+<meta property="og:description" content="李宇轩，中国科学院大学博士研究生。研究复杂耦合系统的 AI 建模、智能体交互评测与强化学习。">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/reader.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/home.js"></script>
+</head>
+<body class="home">
+<a href="#profile" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="主页目录">
+<a href="#coupled"><span class="long">复杂耦合系统的 AI 建模</span><span class="short">AI 建模</span></a>
+<a href="#agents"><span class="long">智能体与交互</span><span class="short">智能体</span></a>
+<a href="#research"><span class="long">在研项目</span><span class="short">在研项目</span></a>
+<a href="#experience">个人经历</a>
+</nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="home">
+<section class="opening" id="profile">
+<div class="wrap">
+<div class="intro">
+<h1>李宇轩 <i lang="en">Yuxuan Li</i></h1>
+<p class="bio">我是<strong>中国科学院大学</strong>信号与信息处理专业博士研究生，在<strong>中国科学院空天信息创新研究院</strong>开展研究，同时担任<strong>南洋理工大学（NTU）</strong>研究实习生。我从事<strong>人工智能驱动的科学研究（AI for Science）</strong>，主要研究<strong>复杂耦合系统的 AI 建模</strong>与<strong>智能体交互评测与强化学习</strong>。</p>
+<p>
+<strong>研究兴趣</strong>　我关注<strong>如何从不完整的观测中学习自然系统的演化规律</strong>。在全球天气预报中，温度、湿度和风场之间的联系随高度和天气形势变化。我将这些物理联系引入动态图模型，通过屏蔽不同类型的连接，检验模型如何利用大气的垂直结构。针对持续性极端天气，我还研究如何根据预报的命中、漏报和误报设计强化学习奖励。在植被变化预测中，我关注<strong>世界模型能否从自身生成的中间状态继续推演</strong>。我在相同的天气条件下比较直接预测与分段推演，检验模型对第 50 天植被状态的表征能否支持第 100 天的预测。在月球遥感中，我研究如何融合覆盖范围和分辨率各异的多源观测。</p>
+<p>我也关注<strong>智能体如何获取和核验证据</strong>。在多轮语音交互中，我追踪用户更正指令后模型的记忆变化，分析错误发生在写入、更新还是检索环节。在灾害遥感中，我研究<strong>科学智能体</strong>如何根据已有观测选择下一次核查的区域和工具。以洪水范围核查为例，多个模型可能依据同一幅影像作出相似判断。智能体需要权衡新增信息的价值与调用成本，决定是否继续查询、是否采纳新结果，以及何时停止核查。</p>
+<p>我的研究论文累计12 篇（含 Under Review），其中第一作者或共同第一作者 5 篇、通讯作者 2 篇。</p></div>
+<div class="facts">
+<span>
+<b>12</b> 篇论文，含在审</span>
+<span>
+<b>5</b> 篇第一 / 共同第一作者</span>
+<span>
+<b>2</b> 篇通讯作者</span></div>
+<a class="down" href="#coupled">浏览两个方向的研究成果 ↓</a></div></section>
+<section id="coupled" class="section">
+<div class="wrap">
+<div class="section-intro">
+<div>
+<p class="kicker">方向 一 · AI FOR COUPLED SYSTEMS</p>
+<h2>复杂耦合系统的 AI 建模</h2></div>
+<p>如何把物理联系和多源观测融入模型，让它在跨高度、跨变量和跨时间尺度的预测中保留有用的信息？</p></div>
+<div id="modelPapers">
+<div class="themeRow"><h3>天气预报与极端事件</h3><div class="entries"><details id="card-veincast" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/veincast-thumb.webp"></span>
+        <span class="rowbody"><small>CVPR 2027 · 在审</small><b>VeinCast</b><span>全球中期天气预报中的气象场动态耦合</span></span>
+        <span class="num">01</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/veincast.html">
+       <div class="meta"><b>VeinCast</b><small>CVPR 2027 · 在审 · 共同第一作者</small></div>
+       <h3>不同高度的温度、湿度和风，怎样共同影响预报？</h3><p>将大气物理先验与随天气变化的连边结合，在 69 个气象场之间传递信息。第 5 天 850 hPa 气温预报的均方根误差较 Pangu-Weather 降低 16.1%。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+<details id="card-weathercraft" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/weathercraft-thumb.webp"></span>
+        <span class="rowbody"><small>CVPR 2027 · 在审</small><b>WeatherCraft</b><span>基于离散表示与强化学习的概率天气预报</span></span>
+        <span class="num">02</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/weathercraft.html">
+       <div class="meta"><b>WeatherCraft</b><small>CVPR 2027 · 在审 · 合作作者</small></div>
+       <h3>怎样让集合预报更好地识别持续冷暖事件？</h3><p>将多尺度气象场编码成离散 token，采样生成 15 天集合预报。针对持续性极端冷暖事件，用命中、漏报和误报设计奖励，比较两种强化学习后训练方法。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+<div class="themeRow"><h3>植被世界模型</h3><div class="entries"><details id="card-spanworld" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/spanworld-thumb.webp"></span>
+        <span class="rowbody"><small>ICLR 2027 · 在审</small><b>SpanWorld</b><span>天气驱动的植被世界模型与分段推演</span></span>
+        <span class="num">03</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/spanworld.html">
+       <div class="meta"><b>SpanWorld</b><small>ICLR 2027 · 在审 · 通讯作者</small></div>
+       <h3>预测到第 50 天的植被状态，还能继续推演吗？</h3><p>我主导设计不同时间跨度的推演实验。在给定未来天气的条件下，从模型生成的第 50 天状态继续预测。采用训练中未见的 15 + 35 天路径时，后续预测误差较同架构对照降低 11.94%。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+<div class="themeRow"><h3>多模态遥感解译</h3><div class="entries"><details id="card-luniris" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/luniris-thumb.webp"></span>
+        <span class="rowbody"><small>CVPR 2027 · 在审</small><b>Luniris</b><span>融合不同覆盖范围与分辨率的月球遥感观测</span></span>
+        <span class="num">04</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/luniris.html">
+       <div class="meta"><b>Luniris</b><small>CVPR 2027 · 在审 · 共同第一作者</small></div>
+       <h3>不同月表观测能否共同描出撞击坑的轮廓？</h3><p>共同主导月球遥感多模态基础模型研发，融合 7 类模态、30 个通道的观测。在 Moonstone 撞击坑分割任务上，全量微调后的 mIoU 达到 0.693。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+<details id="card-argussar" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/argussar-thumb.webp"></span>
+        <span class="rowbody"><small>IEEE TGRS 2026</small><b>ArgusSAR</b><span>复杂场景下的多尺度雷达目标检测</span></span>
+        <span class="num">05</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/argussar.html">
+       <div class="meta"><b>ArgusSAR</b><small>IEEE TGRS 2026 · 合作作者</small></div>
+       <h3>如何从复杂雷达影像中辨认密集的小目标？</h3><p>结合空间上下文和不同分辨率上的局部特征，区分密集排列的相邻目标。论文在多组雷达影像上比较不同目标尺度下的检测表现。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+</div></div></section>
+<section id="agents" class="section">
+<div class="wrap">
+<div class="section-intro">
+<div>
+<p class="kicker">方向 二 · AGENT INTERACTION &amp; REINFORCEMENT LEARNING</p>
+<h2>智能体与交互</h2></div>
+<p>用户更正指令后，智能体应当保留哪些事实？证据不足时，它能否主动追问、修正判断，并在恰当的时刻停止？</p></div>
+<div id="agentPapers">
+<div class="themeRow"><h3>交互评测与记忆</h3><div class="entries"><details id="card-duplexledger" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/duplexledger-thumb.webp"></span>
+        <span class="rowbody"><small>ICLR 2027 · 在审</small><b>DuplexLedger</b><span>全双工语音智能体的记忆更新与评测</span></span>
+        <span class="num">06</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/duplexledger.html">
+       <div class="meta"><b>DuplexLedger</b><small>ICLR 2027 · 在审 · 第一作者</small></div>
+       <h3>用户改口后，语音智能体能记住最新安排吗？</h3><p>我主导构建中英文全双工交互基准，在 1,094 个合成会话中，对齐交互事件、记忆操作与前后状态。通过 6,564 项问题与行为检查，追踪模型如何处理指令更正和无关插话。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+<details id="card-memprism" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/memprism-thumb.webp"></span>
+        <span class="rowbody"><small>WWW 2027 · 在审</small><b>MemPrism</b><span>围绕当前任务组织长程交互记忆</span></span>
+        <span class="num">07</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/memprism.html">
+       <div class="meta"><b>MemPrism</b><small>WWW 2027 · 在审 · 合作作者</small></div>
+       <h3>同一段交互历史，当前决策需要哪部分？</h3><p>同一段操作历史可以按时间、状态和约束关系重新组织。在 ALFWorld 最多 50 步的设置下，任务成功率由输入完整历史时的 31.4% 提升至 41.4%。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+<div class="themeRow"><h3>主动获取音频证据</h3><div class="entries"><details id="card-think2listen" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/think2listen-thumb.webp"></span>
+        <span class="rowbody"><small>ICLR 2027 · 在审</small><b>Think2Listen</b><span>围绕候选答案主动追问音频证据</span></span>
+        <span class="num">08</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/think2listen.html">
+       <div class="meta"><b>Think2Listen</b><small>ICLR 2027 · 在审 · 合作作者</small></div>
+       <h3>辨认口音时，主动追问哪一条声音线索？</h3><p>让智能体先识别能够区分候选答案的声音线索，再有针对性地请求证据，并根据返回的信息更新自己的判断。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+<div class="themeRow"><h3>鲁棒性与可信性</h3><div class="entries"><details id="card-echodistill" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/echodistill-thumb.webp"></span>
+        <span class="rowbody"><small>ICLR 2027 · 在审</small><b>EchoDistill</b><span>利用清晰语音指导带噪音频的自蒸馏训练</span></span>
+        <span class="num">09</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/echodistill.html">
+       <div class="meta"><b>EchoDistill</b><small>ICLR 2027 · 在审 · 合作作者</small></div>
+       <h3>训练时听过清晰录音，遇到噪声能否答得更准？</h3><p>训练时由听到干净音频的教师指导接收带噪输入的学生。推理阶段只保留学生模型。在强噪声环境下，模型的回答准确率得到改善。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+<details id="card-audio-survey" name="article">
+      <summary>
+        <span class="thumb"><img decoding="async" alt="" src="assets/images/audio-survey-thumb.webp"></span>
+        <span class="rowbody"><small>TMLR · 已录用</small><b>音频大模型综述</b><span>音频大语言模型的泛化能力与可信性</span></span>
+        <span class="num">10</span><span class="arrow"></span><span class="fold">收起　×</span>
+      </summary>
+      <a class="expand" href="papers/audio-survey.html">
+       <div class="meta"><b>音频大模型综述</b><small>TMLR · 已录用 · 合作作者</small></div>
+       <h3>如何评价音频大模型的泛化能力与可信性？</h3><p>梳理音频大模型的架构、训练与对齐方法，按六个维度组织可信性研究，分析典型的失效场景与评估问题。</p><span class="chip solid">进入论文介绍　→</span>
+      </a>
+    </details>
+</div></div>
+</div></div></section>
+<section id="research" class="section">
+<div class="wrap">
+<div class="section-intro">
+<div>
+<p class="kicker">在研项目 · SCIENTIFIC AGENTS</p>
+<h2>遥感灾害智能体</h2></div>
+<p>多位专家给出相同判断，是因为证据彼此印证，还是因为它们使用了同一幅影像？在有限的查询预算下，智能体怎样选择专家，并决定是否更新灾害地图？</p></div>
+<div class="themeRow">
+<h3>多源灾害核查</h3>
+<div class="project-body">
+<p>我主导任务定义、交互环境构建与强化学习策略研发，将 DisasterM3、BRIGHT、HLS Burn Scars 和 Sen1Floods11 的观测组织到统一的灾害地图上。全库覆盖 <strong>12,640 个场景、16 类任务</strong>，构建了 <strong>159,338 条任务轨迹</strong>，涵盖面积统计、区域连通性、建筑损毁与空间关系判断。</p>
+<p>智能体最多可以查询 3 次。查询前，它根据专家共享的影像、传感器、模型和查询历史，评估下一次查询能补充哪些信息。查询后，它决定采纳候选结果或保留原图。即使拒绝更新，这次查询也会消耗预算，获得的证据仍会保留在历史中。</p></div></div>
+<div class="themeRow">
+<h3>阶段性实验</h3>
+<div class="project-body">
+<p>我训练了 5 套监督策略，用 DAgger 补充交互状态，并对其中 3 套开展多步 PPO 训练。以下结果均来自<strong>单种子验证实验</strong>，覆盖 1,854 个场景、23,538 项任务。</p>
+<div class="inset">
+<h3>拿到新证据，就该更新地图吗？</h3>
+<p>最多查询 3 次，固定 NoDup-PPO 选出的专家、区域与查询顺序，只改变采纳规则。</p>
+<div id="adoption"></div>
+<small>平均任务损失越低越好。固定序列离线回放中，先审查再采纳使任务损失相对降低 <b>14.56%</b>。这组对照没有改变后续查询路径。</small></div>
+<div class="inset">
+<h3>查询预算相同时，强化学习改变了什么？</h3>
+<div class="steps" id="budgets" aria-label="设置最多查询次数"></div>
+<div id="loss" aria-live="polite"></div>
+<small>比较 NoDup 的监督策略与 PPO 策略。最多查询 3 次时，PPO 的平均获取成本约为监督策略的 2.80 倍。其他模型的收益并不一致，真实来源信息对最终决策的独立贡献仍需验证。</small></div></div></div>
+<div class="themeRow">
+<h3>下一步研究</h3>
+<div class="project-body">
+<p>我计划在相同获取成本下比较不同策略，并引入视觉语言模型，对照灾前灾后影像、当前地图和专家返回的候选区域，识别建筑轮廓错位、水体与阴影混淆等问题，进一步研究如何通过多模态监督微调和强化学习改善采纳决策。</p></div></div></div></section>
+<section id="experience" class="section">
+<div class="wrap">
+<div class="resume">
+<div>
+<p class="kicker">个人经历 · EXPERIENCE</p>
+<h2>李宇轩</h2>
+<p>中国科学院空天信息创新研究院 · 北京<br>信号与信息处理博士研究生<br>南洋理工大学研究实习生</p>
+<div class="actions">
+<a class="chip" href="#profile">个人介绍 ↑</a></div></div>
+<ol>
+<li>
+<span>2026.03 – 至今</span>
+<div>
+<b>南洋理工大学</b>
+<small>研究实习生 · 智能体交互评测与主动决策</small></div></li>
+<li>
+<span>2025.09 – 至今</span>
+<div>
+<b>中国科学院大学</b>
+<small>中国科学院空天信息创新研究院 · 信号与信息处理博士在读</small></div></li>
+<li>
+<span>2021.09 – 2025.06</span>
+<div>
+<b>中国矿业大学</b>
+<small>遥感科学与技术学士</small></div></li></ol></div></div></section></main>
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="papers/veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="papers/weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="papers/spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="papers/luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="papers/argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="papers/duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="papers/memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="papers/think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="papers/echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="papers/audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

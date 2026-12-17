@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EchoDistill · 利用清晰语音指导带噪音频的自蒸馏训练 | 李宇轩</title>
+<meta name="description" content="听一段掺有强噪声的录音，模型能否和听清晰原声时一样答对问题？EchoDistill 让学生模型听带噪录音，教师模型听同一段原声。在学生自己生成的答案上逐词比较两者的预测，让模型学会在噪声中作答。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="EchoDistill · 利用清晰语音指导带噪音频的自蒸馏训练 | 李宇轩">
+<meta property="og:description" content="听一段掺有强噪声的录音，模型能否和听清晰原声时一样答对问题？EchoDistill 让学生模型听带噪录音，教师模型听同一段原声。在学生自己生成的答案上逐词比较两者的预测，让模型学会在噪声中作答。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader red">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-echodistill">← 研究首页</a>
+  <span>09 · EchoDistill</span>
+  <a href="audio-survey.html">下一篇 · 音频大模型综述 →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">智能体与交互　/　鲁棒性与可信性</p>
+    <h1>EchoDistill</h1>
+    <div class="byline"><span>ICLR 2027 · 在审</span><span>合作作者</span><a href="https://arxiv.org/abs/2605.23954" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a></div>
+    <h2>利用清晰语音指导带噪音频的自蒸馏训练</h2>
+    <p>听一段掺有强噪声的录音，模型能否和听清晰原声时一样答对问题？EchoDistill 让学生模型听带噪录音，教师模型听同一段原声。在学生自己生成的答案上逐词比较两者的预测，让模型学会在噪声中作答。</p>
+    <div class="metrics"><div><b>−10 dB</b><small>主实验信噪比</small></div><div><b>61.44%</b><small>三种模型、三类音频平均准确率</small></div><div><b>+1.63</b><small>较最强降噪基线提高的百分点</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大带噪采样、清晰音频监督和训练目标"><img src="../assets/images/echodistill-method.webp" alt="带噪采样、清晰音频监督和训练目标"></button>
+    <figcaption>图 2 · 带噪采样、清晰音频监督和训练目标（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>同一道听力题，怎样用原声指导带噪作答？</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2 · 带噪音频采样</strong>
+          <button class="mini" data-zoom data-src="../assets/images/echodistill-method.webp" data-label="图 2 · 带噪采样、清晰音频监督和训练目标（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 带噪采样、清晰音频监督和训练目标（第 4 页）">
+          <img src="../assets/images/echodistill-method.webp" alt="带噪采样、清晰音频监督和训练目标"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，先让学生独立作答" title="先让学生独立作答">01</button><button aria-label="第 2 步，分清答对和答得一致" title="分清答对和答得一致">02</button><button aria-label="第 3 步，用组内反馈更新学生" title="用组内反馈更新学生">03</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/echodistill-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0,0.406,0.98" class="active">
+         <div class="story">
+          <span class="kicker">01 / 03　<span>图 2 · 带噪音频采样</span></span>
+          <h3>先让学生独立作答</h3><p>从同一预训练模型出发，固定教师的参数。学生只拿到问题和加噪后的音频，对每道题采样多份候选回答。将回答与标准答案逐一比对，得到每条回答的任务奖励。</p>
+         </div>
+        </article>
+<article data-box="0.407,0.005,0.999,0.42" class="">
+         <div class="story">
+          <span class="kicker">02 / 03　<span>图 2 · 词元蒸馏与一致性奖励</span></span>
+          <h3>分清答对和答得一致</h3><p>沿着学生每条回答的相同前缀，比较教师听原声和学生听带噪音频时对下一个词元的预测。蒸馏覆盖所有回答，只有经过核验的正确答案才能根据二者的一致程度获得额外奖励。</p>
+         </div>
+        </article>
+<article data-box="0.407,0.427,0.999,0.994" class="">
+         <div class="story">
+          <span class="kicker">03 / 03　<span>图 2 · 以教师为参照的策略更新</span></span>
+          <h3>用组内反馈更新学生</h3><p>对同一道题的候选回答按组内奖励计算相对优势，再将学生与教师给同一回答的似然作比较。结合策略优化和蒸馏损失，只更新学生的 LoRA 参数。推理时只需学生和实际录音。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>强噪声下，哪种模型的改善最明显？</button>
+<button><b>02</b>训练后再听原声，答题表现会下降吗？</button>
+<button><b>03</b>问题不变，换掉录音会怎样？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>强噪声下，哪种模型的改善最明显？</h3><p>在信噪比为 −10 dB 的 MMAU 上，分别计算音乐、环境声和语音三类任务的平均答题准确率。比较初始模型、四种信号或特征层面的降噪方法与 EchoDistill。 · 表 1 · 第 6 页</p><h4>Qwen2.5-Omni　答题准确率</h4><p>初始模型 59.32%，WT 56.40%，STFT 59.53%，DFL 58.26%，SEE 59.34%，EchoDistill 62.94%</p><p>Qwen2.5-Omni 的改善最大。尤其在环境声任务上，准确率从初始模型的 58.17% 升至 66.83%，提高 8.66 个百分点。</p><h4>Step-Audio-2-mini　答题准确率</h4><p>初始模型 59.36%，WT 56.34%，STFT 59.53%，DFL 58.14%，SEE 56.06%，EchoDistill 59.57%</p><p>EchoDistill 与短时傅里叶变换（STFT）的平均准确率只相差 0.04 个百分点。在音乐任务上，STFT 的 60.58% 高于 EchoDistill 的 59.75%。</p><h4>MiniCPM-o-2.6　答题准确率</h4><p>初始模型 60.94%，WT 58.58%，STFT 60.37%，DFL 60.51%，SEE 61.03%，EchoDistill 61.79%</p><p>平均准确率比 SEE 高 0.76 个百分点。分任务看，语音准确率从初始模型的 57.27% 提高到 58.49%。</p><h3>训练后再听原声，答题表现会下降吗？</h3><p>使用同一组 3,600 对清晰和带噪样本，对比 Qwen2.5-Omni 的初始模型、两种带噪监督微调和 EchoDistill。无法解析的回答计为错误。 · 表 2 · 第 7 页</p><h4>带噪音频　答题准确率</h4><p>初始模型 59.33%，Noisy-SFT 60.31%，NoiseAug-SFT 60.00%，EchoDistill 62.94%</p><p>在 −10 dB 条件下，EchoDistill 的准确率从 59.33% 升至 62.94%，弥补了初始模型在清晰与带噪音频间 20.97% 的准确率差距。</p><h4>清晰原声　答题准确率</h4><p>初始模型 76.56%，Noisy-SFT 76.56%，NoiseAug-SFT 76.56%，EchoDistill 77.56%</p><p>把同一批题的音频换回清晰原声，两种监督微调都与初始模型持平，EchoDistill 的准确率高出 1.00 个百分点。</p><h3>问题不变，换掉录音会怎样？</h3><p>固定 1,200 道题，在 −10 dB 条件下对照正确配对、随机音频、打乱配对和静音四种输入。切换训练前后的 Qwen2.5-Omni，观察准确率如何变化。 · 表 5 · 第 8 页</p><h4>初始模型　答题准确率</h4><p>随机音频 52.00%，打乱配对 54.00%，静音 55.00%，匹配音频 57.33%</p><p>初始模型听到匹配录音时比静音高 2.33 个百分点。配对差异的 95% 置信区间为 −0.42 至 5.08 个百分点，包含零。</p><h4>EchoDistill　答题准确率</h4><p>随机音频 56.92%，打乱配对 60.25%，静音 59.33%，匹配音频 63.33%</p><p>听到匹配录音时，模型比静音时高 4.00 个百分点，比打乱配对时高 3.08 个百分点。两项配对差异的 95% 置信区间均不含零。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 8 页</p>
+      <h3>图 3 · 信噪比与答题准确率</h3>
+      <p>每个信噪比下，三种方法都听相同的 1,200 段录音。对比红线与蓝线，EchoDistill 在 −10 dB 时比初始模型高 6.00 个百分点，到 10 dB 时反而低 1.25 个百分点。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 3 · 信噪比与答题准确率" aria-label="放大图 3 · 信噪比与答题准确率"><img src="../assets/images/echodistill-case.webp" alt="图 3 · 信噪比与答题准确率" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  
+  <div class="conclusion"><b>结论</b><p>与初始模型相比，EchoDistill 的提升集中在强加性噪声下，幅度随模型与音频类型而变。与标准 GRPO + KL 相比，两个训练种子下的准确率差异都未能排除随机波动。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>EchoDistill</h2><span>ICLR 2027 · 在审　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">EchoDistill: Robust Large Audio Language Models via Noisy-to-Clean Self-Distillation</h3>
+      <p class="authorlist" lang="en">K. Luo, C. Luo, L. Lin, <b>Y. Li</b>, Z. Zhou, J. Dong, Y. Zhou, Z. Chu</p>
+      
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2605.23954" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="think2listen.html">← 上一篇 · Think2Listen</a> <a href="audio-survey.html">下一篇 · 音频大模型综述 →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"强噪声下，哪种模型的改善最明显？","intro":"在信噪比为 −10 dB 的 MMAU 上，分别计算音乐、环境声和语音三类任务的平均答题准确率。比较初始模型、四种信号或特征层面的降噪方法与 EchoDistill。","source":"表 1 · 第 6 页","views":[{"name":"Qwen2.5-Omni","metric":"答题准确率","direction":"up","rows":[["初始模型",59.32],["WT",56.4],["STFT",59.53],["DFL",58.26],["SEE",59.34],["EchoDistill",62.94]],"unit":"%","decimals":2,"read":"Qwen2.5-Omni 的改善最大。尤其在环境声任务上，准确率从初始模型的 58.17% 升至 66.83%，提高 8.66 个百分点。"},{"name":"Step-Audio-2-mini","metric":"答题准确率","direction":"up","rows":[["初始模型",59.36],["WT",56.34],["STFT",59.53],["DFL",58.14],["SEE",56.06],["EchoDistill",59.57]],"unit":"%","decimals":2,"read":"EchoDistill 与短时傅里叶变换（STFT）的平均准确率只相差 0.04 个百分点。在音乐任务上，STFT 的 60.58% 高于 EchoDistill 的 59.75%。"},{"name":"MiniCPM-o-2.6","metric":"答题准确率","direction":"up","rows":[["初始模型",60.94],["WT",58.58],["STFT",60.37],["DFL",60.51],["SEE",61.03],["EchoDistill",61.79]],"unit":"%","decimals":2,"read":"平均准确率比 SEE 高 0.76 个百分点。分任务看，语音准确率从初始模型的 57.27% 提高到 58.49%。"}]},{"heading":"训练后再听原声，答题表现会下降吗？","intro":"使用同一组 3,600 对清晰和带噪样本，对比 Qwen2.5-Omni 的初始模型、两种带噪监督微调和 EchoDistill。无法解析的回答计为错误。","source":"表 2 · 第 7 页","views":[{"name":"带噪音频","metric":"答题准确率","direction":"up","rows":[["初始模型",59.33],["Noisy-SFT",60.31],["NoiseAug-SFT",60],["EchoDistill",62.94]],"unit":"%","decimals":2,"read":"在 −10 dB 条件下，EchoDistill 的准确率从 59.33% 升至 62.94%，弥补了初始模型在清晰与带噪音频间 20.97% 的准确率差距。"},{"name":"清晰原声","metric":"答题准确率","direction":"up","rows":[["初始模型",76.56],["Noisy-SFT",76.56],["NoiseAug-SFT",76.56],["EchoDistill",77.56]],"unit":"%","decimals":2,"read":"把同一批题的音频换回清晰原声，两种监督微调都与初始模型持平，EchoDistill 的准确率高出 1.00 个百分点。"}]},{"heading":"问题不变，换掉录音会怎样？","intro":"固定 1,200 道题，在 −10 dB 条件下对照正确配对、随机音频、打乱配对和静音四种输入。切换训练前后的 Qwen2.5-Omni，观察准确率如何变化。","source":"表 5 · 第 8 页","views":[{"name":"初始模型","metric":"答题准确率","direction":"up","rows":[["随机音频",52],["打乱配对",54],["静音",55],["匹配音频",57.33]],"unit":"%","decimals":2,"read":"初始模型听到匹配录音时比静音高 2.33 个百分点。配对差异的 95% 置信区间为 −0.42 至 5.08 个百分点，包含零。"},{"name":"EchoDistill","metric":"答题准确率","direction":"up","rows":[["随机音频",56.92],["打乱配对",60.25],["静音",59.33],["匹配音频",63.33]],"unit":"%","decimals":2,"read":"听到匹配录音时，模型比静音时高 4.00 个百分点，比打乱配对时高 3.08 个百分点。两项配对差异的 95% 置信区间均不含零。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row current" aria-current="page" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

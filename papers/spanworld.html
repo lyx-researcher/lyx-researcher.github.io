@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpanWorld · 天气驱动的植被世界模型与分段推演 | 李宇轩</title>
+<meta name="description" content="先预测 15 天，再推演 35 天，模型得到的植被状态能否继续用于预测？SpanWorld 利用不完整的历史遥感观测和给定的未来天气，学习在不同时间跨度上更新植被状态，并检验这个状态对后续预测的价值。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="SpanWorld · 天气驱动的植被世界模型与分段推演 | 李宇轩">
+<meta property="og:description" content="先预测 15 天，再推演 35 天，模型得到的植被状态能否继续用于预测？SpanWorld 利用不完整的历史遥感观测和给定的未来天气，学习在不同时间跨度上更新植被状态，并检验这个状态对后续预测的价值。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader blue">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-spanworld">← 研究首页</a>
+  <span>03 · SpanWorld</span>
+  <a href="luniris.html">下一篇 · Luniris →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">复杂耦合系统的 AI 建模　/　植被世界模型</p>
+    <h1>SpanWorld</h1>
+    <div class="byline"><span>ICLR 2027 · 在审</span><span>通讯作者</span></div>
+    <h2>天气驱动的植被世界模型与分段推演</h2>
+    <p>先预测 15 天，再推演 35 天，模型得到的植被状态能否继续用于预测？SpanWorld 利用不完整的历史遥感观测和给定的未来天气，学习在不同时间跨度上更新植被状态，并检验这个状态对后续预测的价值。</p>
+    <div class="metrics"><div><b>100 天</b><small>植被指数预测窗口</small></div><div><b>2,837</b><small>同分布测试样本</small></div><div><b>11.94%</b><small>15 + 35 天路径续预测 MSE 相对降幅</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大直接预测与分段推演共享天气驱动的状态转移"><img src="../assets/images/spanworld-method.webp" alt="直接预测与分段推演共享天气驱动的状态转移"></button>
+    <figcaption>图 2 · 直接预测与分段推演共享天气驱动的状态转移（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>先走到第 50 天，再检验植被状态能否复用</h2>
+  <p class="contribution">我主导设计了分段推演实验。固定未来天气和预测终点，只改变模型抵达第 50 天的路径，再观察它从自己生成的植被状态出发，能否继续准确预测第 55 至 100 天。</p>
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2a · 观测与外部条件</strong>
+          <button class="mini" data-zoom data-src="../assets/images/spanworld-method.webp" data-label="图 2 · 直接预测与分段推演共享天气驱动的状态转移（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 直接预测与分段推演共享天气驱动的状态转移（第 4 页）">
+          <img src="../assets/images/spanworld-method.webp" alt="直接预测与分段推演共享天气驱动的状态转移"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，从有限的观测出发" title="从有限的观测出发">01</button><button aria-label="第 2 步，按时间段更新状态" title="按时间段更新状态">02</button><button aria-label="第 3 步，从状态读出植被变化" title="从状态读出植被变化">03</button><button aria-label="第 4 步，训练中加入分段路径" title="训练中加入分段路径">04</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/spanworld-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0.085,0.144,0.956" class="active">
+         <div class="story">
+          <span class="kicker">01 / 04　<span>图 2a · 观测与外部条件</span></span>
+          <h3>从有限的观测出发</h3><p>用过去 50 天的多光谱遥感影像和有效性掩膜提取各地块的初始状态。同时提供地理条件和未来天气序列。在接下来的 100 天里，每隔 5 天预测一次归一化植被指数（NDVI）。</p>
+         </div>
+        </article>
+<article data-box="0.146,0.104,0.4,0.945" class="">
+         <div class="story">
+          <span class="kicker">02 / 04　<span>图 2a · 天气驱动的状态转移</span></span>
+          <h3>按时间段更新状态</h3><p>从起点到第 50 天，可以一次走完，也可以先走 15 天，再走 35 天。每一段都用同一个状态转移模块，输入这一段的天气、持续天数及地理条件。后一段从前一段的输出开始，无需补充遥感影像。</p>
+         </div>
+        </article>
+<article data-box="0.4,0.1,0.616,0.958" class="">
+         <div class="story">
+          <span class="kicker">03 / 04　<span>图 2a · 状态修正与预测</span></span>
+          <h3>从状态读出植被变化</h3><p>模型先依据历史信息和给定天气生成基线预测，再用共享解码器把更新后的状态转换为逐像素修正量。直接推演和分段推演都使用同一个解码器，便于比较不同路径对植被预测的影响。</p>
+         </div>
+        </article>
+<article data-box="0.62,0.025,0.997,0.975" class="">
+         <div class="story">
+          <span class="kicker">04 / 04　<span>图 2b · 分段路径监督</span></span>
+          <h3>训练中加入分段路径</h3><p>训练时，从初始状态直接预测所有目标日期，同时抽取分段路径，额外检查第 50、75 或 100 天的终点预测。对应日期的有效遥感观测用于计算误差，模型沿路径推进时看不到这些影像。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>到达同一天的路径不同，后续预测会差多少？</button>
+<button><b>02</b>状态更新和预测修正分别起什么作用？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>到达同一天的路径不同，后续预测会差多少？</h3><p>在 GreenEarthNet 的 2,837 个同分布样本上，比较第 55 至 100 天的平均预测误差。对照模型与 SpanWorld 架构相同，额外监督用于直接预测终点。结果取三次训练的均值。 · 表 1 · 第 8 页</p><h4>15 + 35 天　续预测 MSE</h4><p>直接端点监督对照 0.049138，SpanWorld 0.043272</p><p>先走 15 天，再走 35 天。这条分段路径在训练时没有出现过。固定第 50 天的状态后，SpanWorld 的续预测误差比对照低 11.94%。</p><h4>25 + 25 天　续预测 MSE</h4><p>直接端点监督对照 0.049845，SpanWorld 0.043430</p><p>两次各推进 25 天后，SpanWorld 的误差为 0.043430，较同架构对照低 0.006415。这是三条续预测路径中绝对差距最大的一条。</p><h4>一步到第 50 天　续预测 MSE</h4><p>直接端点监督对照 0.044260，SpanWorld 0.042960</p><p>直接推进到第 50 天，再从这个状态分别预测后续日期。SpanWorld 的误差降低 0.001300，改善幅度小于两条分段路径。</p><h4>直接预测　直接预测 MSE</h4><p>直接端点监督对照 0.041988，SpanWorld 0.042645</p><p>从初始状态分别预测第 55 至 100 天的各个日期，不复用第 50 天的中间状态。在这种情况下，直接端点监督对照的误差更低。</p><h3>状态更新和预测修正分别起什么作用？</h3><p>固定同一模型的参数，比较三种推理方式。仅基线预测会去掉修正项，保留初始状态会跳过动态更新但仍计算修正。这里使用完整 100 天窗口的官方 RMSE，与上一组续预测 MSE 分开解读。 · 表 2 · 第 9 页</p><h4>同分布　RMSE</h4><p>仅基线预测 0.1499，保留初始状态 0.1511，完整模型 0.1489</p><p>同分布测试中，完整模型误差最低。与始终保留初始状态相比，按天气更新状态后 RMSE 降低 0.0022。</p><h4>时间迁移　RMSE</h4><p>仅基线预测 0.1443，保留初始状态 0.1487，完整模型 0.1455</p><p>在不同时间段测试时，状态更新优于保持初始状态，但去掉修正项的基线误差最低。</p><h4>空间迁移　RMSE</h4><p>仅基线预测 0.1576，保留初始状态 0.1581，完整模型 0.1565</p><p>换到新的地理区域，完整模型相对基线降低 0.0011，相对保留初始状态降低 0.0016。</p><h4>时空迁移　RMSE</h4><p>仅基线预测 0.1497，保留初始状态 0.1526，完整模型 0.1511</p><p>时间和区域都变化时，动态更新仍优于保留初始状态。仅用基线预测的误差为 0.1497，低于完整模型的 0.1511。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 8 页</p>
+      <h3>图 3 · 同一地块第 100 天的植被预测</h3>
+      <p>图中选取一个改善较大的同分布样本。对照直接预测和从第 50 天继续推演的结果，观察两种模型的绝对误差如何分布。灰色表示观测无效，超过 0.45 的误差以同一颜色显示。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 3 · 同一地块第 100 天的植被预测" aria-label="放大图 3 · 同一地块第 100 天的植被预测"><img src="../assets/images/spanworld-case.webp" alt="图 3 · 同一地块第 100 天的植被预测" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case demo">
+  <div>
+    <p class="kicker">图 3　/　第 8 页</p>
+    <h3>第 100 天的植被状态</h3>
+    <p>把第 100 天的真实观测或对照模型的续预测与 SpanWorld 对齐。沿田块边界移动分隔线，可以查看同一位置的植被指数差异。</p>
+    <div class="steps" data-images="s0,s3"><button aria-pressed="true">实际观测</button><button aria-pressed="false">对照续预测</button></div>
+  </div>
+  <figure class="comparison">
+    <div class="wipe" style="aspect-ratio:1">
+      <img alt="SpanWorld 预测" loading="lazy" src="../assets/images/s2.png">
+      <img alt="实际观测" loading="lazy" src="../assets/images/s0.png">
+      <i aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="拖动分隔线对比图像">
+    </div>
+    <figcaption><b>实际观测</b><span>↔</span><b>SpanWorld</b></figcaption>
+  </figure>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>分段训练的收益集中在需要复用中间状态的任务上。沿训练未见的 15 + 35 天路径到达第 50 天，后续预测误差相对降低 11.94%。直接从起点预测同一组日期时，对照模型的误差略低。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>SpanWorld</h2><span>ICLR 2027 · 在审　·　通讯作者</span></div>
+    <div>
+      <h3 lang="en">SpanWorld: A Variable-Span World Model for Vegetation Forecasting</h3>
+      <p class="authorlist" lang="en">J. Zhao, Z. Lu, Z. Chen, J. Li, Yanfeng Li, <b>Y. Li</b><sup>#</sup>, Z. Chen, Z. Lu</p>
+      <small># 通讯作者</small>
+      <div class="actions"><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="weathercraft.html">← 上一篇 · WeatherCraft</a> <a href="luniris.html">下一篇 · Luniris →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"到达同一天的路径不同，后续预测会差多少？","intro":"在 GreenEarthNet 的 2,837 个同分布样本上，比较第 55 至 100 天的平均预测误差。对照模型与 SpanWorld 架构相同，额外监督用于直接预测终点。结果取三次训练的均值。","source":"表 1 · 第 8 页","views":[{"name":"15 + 35 天","metric":"续预测 MSE","direction":"down","rows":[["直接端点监督对照",0.049138],["SpanWorld",0.043272]],"unit":"","decimals":6,"read":"先走 15 天，再走 35 天。这条分段路径在训练时没有出现过。固定第 50 天的状态后，SpanWorld 的续预测误差比对照低 11.94%。"},{"name":"25 + 25 天","metric":"续预测 MSE","direction":"down","rows":[["直接端点监督对照",0.049845],["SpanWorld",0.04343]],"unit":"","decimals":6,"read":"两次各推进 25 天后，SpanWorld 的误差为 0.043430，较同架构对照低 0.006415。这是三条续预测路径中绝对差距最大的一条。"},{"name":"一步到第 50 天","metric":"续预测 MSE","direction":"down","rows":[["直接端点监督对照",0.04426],["SpanWorld",0.04296]],"unit":"","decimals":6,"read":"直接推进到第 50 天，再从这个状态分别预测后续日期。SpanWorld 的误差降低 0.001300，改善幅度小于两条分段路径。"},{"name":"直接预测","metric":"直接预测 MSE","direction":"down","rows":[["直接端点监督对照",0.041988],["SpanWorld",0.042645]],"unit":"","decimals":6,"read":"从初始状态分别预测第 55 至 100 天的各个日期，不复用第 50 天的中间状态。在这种情况下，直接端点监督对照的误差更低。"}]},{"heading":"状态更新和预测修正分别起什么作用？","intro":"固定同一模型的参数，比较三种推理方式。仅基线预测会去掉修正项，保留初始状态会跳过动态更新但仍计算修正。这里使用完整 100 天窗口的官方 RMSE，与上一组续预测 MSE 分开解读。","source":"表 2 · 第 9 页","views":[{"name":"同分布","metric":"RMSE","direction":"down","rows":[["仅基线预测",0.1499],["保留初始状态",0.1511],["完整模型",0.1489]],"unit":"","decimals":4,"read":"同分布测试中，完整模型误差最低。与始终保留初始状态相比，按天气更新状态后 RMSE 降低 0.0022。"},{"name":"时间迁移","metric":"RMSE","direction":"down","rows":[["仅基线预测",0.1443],["保留初始状态",0.1487],["完整模型",0.1455]],"unit":"","decimals":4,"read":"在不同时间段测试时，状态更新优于保持初始状态，但去掉修正项的基线误差最低。"},{"name":"空间迁移","metric":"RMSE","direction":"down","rows":[["仅基线预测",0.1576],["保留初始状态",0.1581],["完整模型",0.1565]],"unit":"","decimals":4,"read":"换到新的地理区域，完整模型相对基线降低 0.0011，相对保留初始状态降低 0.0016。"},{"name":"时空迁移","metric":"RMSE","direction":"down","rows":[["仅基线预测",0.1497],["保留初始状态",0.1526],["完整模型",0.1511]],"unit":"","decimals":4,"read":"时间和区域都变化时，动态更新仍优于保留初始状态。仅用基线预测的误差为 0.1497，低于完整模型的 0.1511。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row current" aria-current="page" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

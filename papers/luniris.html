@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luniris · 融合不同覆盖范围与分辨率的月球遥感观测 | 李宇轩</title>
+<meta name="description" content="在月球上勾画撞击坑时，雷达可能没有覆盖坑缘，热辐射数据也未必能分辨细小结构。Luniris 让模型同时看到测量值和有效覆盖范围，再按仪器能够分辨的尺度学习重建月表。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="Luniris · 融合不同覆盖范围与分辨率的月球遥感观测 | 李宇轩">
+<meta property="og:description" content="在月球上勾画撞击坑时，雷达可能没有覆盖坑缘，热辐射数据也未必能分辨细小结构。Luniris 让模型同时看到测量值和有效覆盖范围，再按仪器能够分辨的尺度学习重建月表。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader blue">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-luniris">← 研究首页</a>
+  <span>04 · Luniris</span>
+  <a href="argussar.html">下一篇 · ArgusSAR →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">复杂耦合系统的 AI 建模　/　多模态遥感解译</p>
+    <h1>Luniris</h1>
+    <div class="byline"><span>CVPR 2027 · 在审</span><span>共同第一作者</span></div>
+    <h2>融合不同覆盖范围与分辨率的月球遥感观测</h2>
+    <p>在月球上勾画撞击坑时，雷达可能没有覆盖坑缘，热辐射数据也未必能分辨细小结构。Luniris 让模型同时看到测量值和有效覆盖范围，再按仪器能够分辨的尺度学习重建月表。</p>
+    <div class="metrics"><div><b>7 类</b><small>物理模态</small></div><div><b>30</b><small>月球观测通道</small></div><div><b>0.693</b><small>撞击坑分割 mIoU</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大多源月表观测的对齐、掩码重建与监督方式"><img src="../assets/images/luniris-method.webp" alt="多源月表观测的对齐、掩码重建与监督方式"></button>
+    <figcaption>图 2 · 多源月表观测的对齐、掩码重建与监督方式（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>怎样让模型分清缺测区域和真实的月表信号？</h2>
+  <p class="contribution">我共同主导了 Luniris 的研发，重点研究如何把不同仪器的有效覆盖范围和空间分辨率引入重建监督，使月表观测能在同一模型中联合使用。</p>
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2a · 跨模态掩码重建</strong>
+          <button class="mini" data-zoom data-src="../assets/images/luniris-method.webp" data-label="图 2 · 多源月表观测的对齐、掩码重建与监督方式（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 多源月表观测的对齐、掩码重建与监督方式（第 4 页）">
+          <img src="../assets/images/luniris-method.webp" alt="多源月表观测的对齐、掩码重建与监督方式"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，把同一片月表的观测对齐" title="把同一片月表的观测对齐">01</button><button aria-label="第 2 步，记录每个位置的有效覆盖" title="记录每个位置的有效覆盖">02</button><button aria-label="第 3 步，按可分辨的尺度比较细节" title="按可分辨的尺度比较细节">03</button><button aria-label="第 4 步，用物理关系约束重建结果" title="用物理关系约束重建结果">04</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/luniris-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0,1,0.5" class="active">
+         <div class="story">
+          <span class="kicker">01 / 04　<span>图 2a · 跨模态掩码重建</span></span>
+          <h3>把同一片月表的观测对齐</h3><p>先将 30 个通道对齐到同一网格，按物理模态和空间位置分块。预训练时随机遮住 75% 的块，让编码器从其余观测中提取线索，再由各模态的解码头分别重建。</p>
+         </div>
+        </article>
+<article data-box="0,0.51,0.382,0.99" class="">
+         <div class="story">
+          <span class="kicker">02 / 04　<span>图 2b · 覆盖信息编码</span></span>
+          <h3>记录每个位置的有效覆盖</h3><p>如果雷达只覆盖了撞击坑的一半，先按有效像素计算特征，再把通道、模态图块和整幅裁片的覆盖程度编码进去。缺少可用观测的块不能作为注意力的信息来源。</p>
+         </div>
+        </article>
+<article data-box="0.382,0.51,0.75,0.99" class="">
+         <div class="story">
+          <span class="kicker">03 / 04　<span>图 2c · 分辨率支持的重建</span></span>
+          <h3>按可分辨的尺度比较细节</h3><p>同一网格上的两组观测可能具有不同的实际分辨率。模型比较目标通道与可见通道中最精细的观测，取二者中较粗的尺度，在有效区域内比较预测值和观测值的局部均值。</p>
+         </div>
+        </article>
+<article data-box="0.75,0.51,1,0.99" class="">
+         <div class="story">
+          <span class="kicker">04 / 04　<span>图 2d · 物理正则化</span></span>
+          <h3>用物理关系约束重建结果</h3><p>先将重建值还原到物理单位。对光谱反射率，检查相邻波段间的变化斜率能否与实测值一致。对雷达偏振信号，检查强度是否非负、偏振分量能否满足斯托克斯参数的物理约束。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>撞击坑分割的提升能否延伸到其他月表任务？</button>
+<button><b>02</b>覆盖编码和分辨率监督何时相互补充？</button>
+<button><b>03</b>换一套月球观测，预训练表示还能迁移吗？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>撞击坑分割的提升能否延伸到其他月表任务？</h3><p>在 Moonstone Benchmark 上，各模型使用相同的球面区域划分。这里比较七种模型。撞击坑分割全量微调，月海分割、地质分类和成分回归采用线性探测。 · 表 1 · 第 7 页</p><h4>撞击坑分割　mIoU</h4><p>Vanilla MAE 0.656，SatMAE 0.614，Prithvi 0.610，CROMA 0.617，Moonstone 0.631，NASA–IBM 0.666，Luniris 0.693</p><p>全量微调后，Luniris 的平均交并比达到 0.693，较 NASA–IBM 的 0.666 高 2.7 个百分点。</p><h4>月海分割　mIoU</h4><p>Vanilla MAE 0.919，SatMAE 0.909，Prithvi 0.901，CROMA 0.913，Moonstone 0.916，NASA–IBM 0.906，Luniris 0.920</p><p>月海分割中，Luniris 与相同预训练数据下的 Vanilla MAE 仅相差 0.001，优势小于撞击坑分割。</p><h4>地质分类　准确率</h4><p>Vanilla MAE 0.335，SatMAE 0.306，Prithvi 0.291，CROMA 0.255，Moonstone 0.327，NASA–IBM 0.285，Luniris 0.379</p><p>冻结编码器并训练线性分类器时，Luniris 的准确率为 0.379，比 Vanilla MAE 高 4.4 个百分点。</p><h4>成分回归　通道平均 R²</h4><p>Vanilla MAE 0.922，SatMAE 0.875，Prithvi 0.884，CROMA 0.878，Moonstone 0.884，NASA–IBM 0.891，Luniris 0.913</p><p>在成分回归中，Vanilla MAE 的通道平均 R² 为 0.922，高于 Luniris 的 0.913。不同观测量对预训练方式的响应有差异。</p><h3>覆盖编码和分辨率监督何时相互补充？</h3><p>在保留有效像素筛选、归一化和注意力掩码的基础模型 Core 上，分别加入分层覆盖编码（E）与分辨率重建损失（RSR）。Luniris 同时使用两者。 · 表 2 · 第 8 页</p><h4>撞击坑分割　mIoU</h4><p>Core 0.678，仅加 E 0.647，仅加 RSR 0.680，Luniris 0.693</p><p>只加覆盖编码时，mIoU 从 0.678 降至 0.647。配合分辨率监督后，完整配置达到 0.693，超过单独使用任一组件的结果。</p><h4>地质分类　准确率</h4><p>Core 0.372，仅加 E 0.378，仅加 RSR 0.374，Luniris 0.379</p><p>加入覆盖编码后，分类准确率在两种重建设置下都有提高。完整配置比只加覆盖编码高 0.001。</p><h4>热学参数预测　通道平均 R²</h4><p>Core 0.947，仅加 E 0.941，仅加 RSR 0.954，Luniris 0.923</p><p>此处最优配置只加入了分辨率监督。两种组件同时启用时，通道平均 R² 降至 0.923。</p><h3>换一套月球观测，预训练表示还能迁移吗？</h3><p>切换到 SomBench 官方数据划分，对比窄角相机全量微调、广角相机低秩适配与水冰回归的结果。相机和适配方式同时变化，需在单项任务内比较模型。 · 表 1 · 第 7 页</p><h4>窄角相机　检测 mAP</h4><p>Vanilla MAE 0.081，SatMAE 0.085，Prithvi 0.090，CROMA 0.085，Moonstone 0.093，NASA–IBM 0.164，Luniris 0.165</p><p>窄角相机的目标检测中，Luniris 的 mAP 为 0.165，与 NASA–IBM 的 0.164 接近。</p><h4>广角相机　检测 mAP</h4><p>Vanilla MAE 0.168，SatMAE 0.170，Prithvi 0.175，CROMA 0.171，Moonstone 0.177，NASA–IBM 0.257，Luniris 0.241</p><p>广角相机检测任务采用 LoRA 适配，NASA–IBM 的 mAP 为 0.257，比 Luniris 高 0.016。</p><h4>水冰回归　RMSE</h4><p>Vanilla MAE 0.043，SatMAE 0.050，Prithvi 0.045，CROMA 0.042，Moonstone 0.047，NASA–IBM 0.033，Luniris 0.031</p><p>在水冰回归任务中，Luniris 的均方根误差为 0.031，低于 NASA–IBM 的 0.033。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 8 页</p>
+      <h3>图 5 · 六类月表任务的预测对照</h3>
+      <p>首行依次展示撞击坑影像、标注与各模型分割结果。绿色表示正确检出，红色为误检，蓝色为漏检。图中的分数只对应各自行的单个场景，整体指标见表 1。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 5 · 六类月表任务的预测对照" aria-label="放大图 5 · 六类月表任务的预测对照"><img src="../assets/images/luniris-case.webp" alt="图 5 · 六类月表任务的预测对照" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case demo">
+  <div>
+    <p class="kicker">图 5　/　第 8 页</p>
+    <h3>沿坑缘比对分割结果</h3>
+    <p>在月表影像、人工标注和 NASA–IBM 的预测之间切换。拖动分隔线，查看同一个撞击坑的边界与漏检区域。</p>
+    <div class="steps" data-images="l0,l1,l2"><button aria-pressed="true">月表影像</button><button aria-pressed="false">人工标注</button><button aria-pressed="false">NASA–IBM</button></div>
+  </div>
+  <figure class="comparison">
+    <div class="wipe" style="aspect-ratio:224/177">
+      <img alt="Luniris 预测" loading="lazy" src="../assets/images/l3.png">
+      <img alt="月表影像" loading="lazy" src="../assets/images/l0.png">
+      <i aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="拖动分隔线对比图像">
+    </div>
+    <figcaption><b>月表影像</b><span>↔</span><b>Luniris</b></figcaption>
+  </figure>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>月表数据在地图上对齐后，覆盖空缺和观测尺度差异仍然存在。两种信息联合使用对撞击坑分割最有帮助，但热学预测中只加入分辨率监督表现更好。评价时需要分别考察任务和适配方式。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>Luniris</h2><span>CVPR 2027 · 在审　·　共同第一作者</span></div>
+    <div>
+      <h3 lang="en">Luniris: A Support-Conditioned Multimodal Foundation Model for Lunar Remote Sensing</h3>
+      <p class="authorlist" lang="en">T. Ren, <b>Y. Li</b><sup>†</sup>, J. Li, H. Qiu, Z. Chen, J. Zhao, Z. Lu</p>
+      <small>† 共同第一作者</small>
+      <div class="actions"><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="spanworld.html">← 上一篇 · SpanWorld</a> <a href="argussar.html">下一篇 · ArgusSAR →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"撞击坑分割的提升能否延伸到其他月表任务？","intro":"在 Moonstone Benchmark 上，各模型使用相同的球面区域划分。这里比较七种模型。撞击坑分割全量微调，月海分割、地质分类和成分回归采用线性探测。","source":"表 1 · 第 7 页","views":[{"name":"撞击坑分割","metric":"mIoU","direction":"up","rows":[["Vanilla MAE",0.656],["SatMAE",0.614],["Prithvi",0.61],["CROMA",0.617],["Moonstone",0.631],["NASA–IBM",0.666],["Luniris",0.693]],"unit":"","decimals":3,"read":"全量微调后，Luniris 的平均交并比达到 0.693，较 NASA–IBM 的 0.666 高 2.7 个百分点。"},{"name":"月海分割","metric":"mIoU","direction":"up","rows":[["Vanilla MAE",0.919],["SatMAE",0.909],["Prithvi",0.901],["CROMA",0.913],["Moonstone",0.916],["NASA–IBM",0.906],["Luniris",0.92]],"unit":"","decimals":3,"read":"月海分割中，Luniris 与相同预训练数据下的 Vanilla MAE 仅相差 0.001，优势小于撞击坑分割。"},{"name":"地质分类","metric":"准确率","direction":"up","rows":[["Vanilla MAE",0.335],["SatMAE",0.306],["Prithvi",0.291],["CROMA",0.255],["Moonstone",0.327],["NASA–IBM",0.285],["Luniris",0.379]],"unit":"","decimals":3,"read":"冻结编码器并训练线性分类器时，Luniris 的准确率为 0.379，比 Vanilla MAE 高 4.4 个百分点。"},{"name":"成分回归","metric":"通道平均 R²","direction":"up","rows":[["Vanilla MAE",0.922],["SatMAE",0.875],["Prithvi",0.884],["CROMA",0.878],["Moonstone",0.884],["NASA–IBM",0.891],["Luniris",0.913]],"unit":"","decimals":3,"read":"在成分回归中，Vanilla MAE 的通道平均 R² 为 0.922，高于 Luniris 的 0.913。不同观测量对预训练方式的响应有差异。"}]},{"heading":"覆盖编码和分辨率监督何时相互补充？","intro":"在保留有效像素筛选、归一化和注意力掩码的基础模型 Core 上，分别加入分层覆盖编码（E）与分辨率重建损失（RSR）。Luniris 同时使用两者。","source":"表 2 · 第 8 页","views":[{"name":"撞击坑分割","metric":"mIoU","direction":"up","rows":[["Core",0.678],["仅加 E",0.647],["仅加 RSR",0.68],["Luniris",0.693]],"unit":"","decimals":3,"read":"只加覆盖编码时，mIoU 从 0.678 降至 0.647。配合分辨率监督后，完整配置达到 0.693，超过单独使用任一组件的结果。"},{"name":"地质分类","metric":"准确率","direction":"up","rows":[["Core",0.372],["仅加 E",0.378],["仅加 RSR",0.374],["Luniris",0.379]],"unit":"","decimals":3,"read":"加入覆盖编码后，分类准确率在两种重建设置下都有提高。完整配置比只加覆盖编码高 0.001。"},{"name":"热学参数预测","metric":"通道平均 R²","direction":"up","rows":[["Core",0.947],["仅加 E",0.941],["仅加 RSR",0.954],["Luniris",0.923]],"unit":"","decimals":3,"read":"此处最优配置只加入了分辨率监督。两种组件同时启用时，通道平均 R² 降至 0.923。"}]},{"heading":"换一套月球观测，预训练表示还能迁移吗？","intro":"切换到 SomBench 官方数据划分，对比窄角相机全量微调、广角相机低秩适配与水冰回归的结果。相机和适配方式同时变化，需在单项任务内比较模型。","source":"表 1 · 第 7 页","views":[{"name":"窄角相机","metric":"检测 mAP","direction":"up","rows":[["Vanilla MAE",0.081],["SatMAE",0.085],["Prithvi",0.09],["CROMA",0.085],["Moonstone",0.093],["NASA–IBM",0.164],["Luniris",0.165]],"unit":"","decimals":3,"read":"窄角相机的目标检测中，Luniris 的 mAP 为 0.165，与 NASA–IBM 的 0.164 接近。"},{"name":"广角相机","metric":"检测 mAP","direction":"up","rows":[["Vanilla MAE",0.168],["SatMAE",0.17],["Prithvi",0.175],["CROMA",0.171],["Moonstone",0.177],["NASA–IBM",0.257],["Luniris",0.241]],"unit":"","decimals":3,"read":"广角相机检测任务采用 LoRA 适配，NASA–IBM 的 mAP 为 0.257，比 Luniris 高 0.016。"},{"name":"水冰回归","metric":"RMSE","direction":"down","rows":[["Vanilla MAE",0.043],["SatMAE",0.05],["Prithvi",0.045],["CROMA",0.042],["Moonstone",0.047],["NASA–IBM",0.033],["Luniris",0.031]],"unit":"","decimals":3,"read":"在水冰回归任务中，Luniris 的均方根误差为 0.031，低于 NASA–IBM 的 0.033。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row current" aria-current="page" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

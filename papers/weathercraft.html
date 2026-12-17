@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherCraft · 基于离散表示与强化学习的概率天气预报 | 李宇轩</title>
+<meta name="description" content="同一天的观测，可以推演出多少种未来天气？WeatherCraft 把全球气象场压缩成多尺度离散符号，逐日生成多条可能的天气轨迹，再用持续高温、低温和海洋热浪的预报结果指导模型训练。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="WeatherCraft · 基于离散表示与强化学习的概率天气预报 | 李宇轩">
+<meta property="og:description" content="同一天的观测，可以推演出多少种未来天气？WeatherCraft 把全球气象场压缩成多尺度离散符号，逐日生成多条可能的天气轨迹，再用持续高温、低温和海洋热浪的预报结果指导模型训练。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader blue">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-weathercraft">← 研究首页</a>
+  <span>02 · WeatherCraft</span>
+  <a href="spanworld.html">下一篇 · SpanWorld →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">复杂耦合系统的 AI 建模　/　天气预报与极端事件</p>
+    <h1>WeatherCraft</h1>
+    <div class="byline"><span>CVPR 2027 · 在审</span><span>合作作者</span><a href="https://arxiv.org/abs/2611.25570" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a href="https://github.com/Jinhan-Li/WeatherCraft" target="_blank" rel="noopener noreferrer">代码 ↗</a></div>
+    <h2>基于离散表示与强化学习的概率天气预报</h2>
+    <p>同一天的观测，可以推演出多少种未来天气？WeatherCraft 把全球气象场压缩成多尺度离散符号，逐日生成多条可能的天气轨迹，再用持续高温、低温和海洋热浪的预报结果指导模型训练。</p>
+    <div class="metrics"><div><b>1,081</b><small>全球天气预报测试起报次数</small></div><div><b>8</b><small>每次预报的集合成员数</small></div><div><b>17.64%</b><small>第 15 天集合均值相对 SFNO 的 nRMSE 降幅</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大天气场离散编码、集合预报与强化学习后训练"><img src="../assets/images/weathercraft-method.webp" alt="天气场离散编码、集合预报与强化学习后训练"></button>
+    <figcaption>图 2 · 天气场离散编码、集合预报与强化学习后训练（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>从两天的天气记录生成未来十五天的预报</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2a · 多尺度编码</strong>
+          <button class="mini" data-zoom data-src="../assets/images/weathercraft-method.webp" data-label="图 2 · 天气场离散编码、集合预报与强化学习后训练（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 天气场离散编码、集合预报与强化学习后训练（第 4 页）">
+          <img src="../assets/images/weathercraft-method.webp" alt="天气场离散编码、集合预报与强化学习后训练"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，把天气场分层压缩" title="把天气场分层压缩">01</button><button aria-label="第 2 步，从粗到细生成下一天" title="从粗到细生成下一天">02</button><button aria-label="第 3 步，还原气温、风和水汽" title="还原气温、风和水汽">03</button><button aria-label="第 4 步，在压缩空间逐日推进" title="在压缩空间逐日推进">04</button><button aria-label="第 5 步，用极端事件指导训练" title="用极端事件指导训练">05</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/weathercraft-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0,0.35,0.56" class="active">
+         <div class="story">
+          <span class="kicker">01 / 05　<span>图 2a · 多尺度编码</span></span>
+          <h3>把天气场分层压缩</h3><p>以连续两天的 ERA5 数据为起点。每天的 69 个气象场包含 13 个气压层上的 5 种变量和 4 个地表变量。编码器先提取大尺度结构，后续各层依次编码前一层遗漏的细节。</p>
+         </div>
+        </article>
+<article data-box="0.356,0.05,0.64,0.55" class="">
+         <div class="story">
+          <span class="kicker">02 / 05　<span>图 2a · 下一尺度预测</span></span>
+          <h3>从粗到细生成下一天</h3><p>给定前两天的编码和目标日期的季节信息，Transformer 先预测下一天最粗尺度的符号，再依次补足细节。同一尺度内的各个空间位置并行生成，细尺度可以读取已生成的粗尺度结果。</p>
+         </div>
+        </article>
+<article data-box="0.648,0.05,0.998,0.55" class="">
+         <div class="story">
+          <span class="kicker">03 / 05　<span>图 2a · 天气场重建</span></span>
+          <h3>还原气温、风和水汽</h3><p>将不同尺度的量化结果叠加，用卷积解码器还原 69 个气象场。从同一起报状态重复采样，得到一组可能的预报。集合均值可与观测直接比较，成员之间的差异则反映预报的不确定性。</p>
+         </div>
+        </article>
+<article data-box="0.291,0.57,0.57,1" class="">
+         <div class="story">
+          <span class="kicker">04 / 05　<span>图 2c · 缓存与滚动预报</span></span>
+          <h3>在压缩空间逐日推进</h3><p>预测明天后，把今天和明天的编码作为下一次输入，省去每一步还原天气场再重新编码的开销。在单日生成过程中，缓存前面各尺度的注意力键和值，供后续更细的尺度复用。</p>
+         </div>
+        </article>
+<article data-box="0.575,0.57,0.998,1" class="">
+         <div class="story">
+          <span class="kicker">05 / 05　<span>图 2d · 树状 GRPO</span></span>
+          <h3>用极端事件指导训练</h3><p>同一段天气轨迹从中途分叉，得到多种后续走向。树状 GRPO 比较同一分叉点下各条路径的事件得分。陆地上检查持续冷暖事件，海洋上则用生成的天气驱动参数冻结的海温模型，判断海洋热浪。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>预报越远，集合均值与单条预报的差距如何变化？</button>
+<button><b>02</b>怎样判断一组预报是否覆盖了真实天气？</button>
+<button><b>03</b>按轨迹分叉点分配奖励，对极端事件有多大帮助？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>预报越远，集合均值与单条预报的差距如何变化？</h3><p>在 2020 至 2022 年的 1,081 次起报中，对 69 个标准化气象场按纬度加权计算误差。这里选取七个确定性模型的单条预报，与 WeatherCraft 的八成员均值比较。 · 表 1 · 第 6 页</p><h4>第 1 天　nRMSE</h4><p>SFNO 0.2751，Pangu-Weather 0.2070，OneForecast 0.1444，FuXi 0.1794，FengWu 0.1943，GraphCast 0.1546，STORM 0.1756，WeatherCraft 0.1453</p><p>起报后第一天，OneForecast 的误差最低。WeatherCraft 与它相差 0.0009。</p><h4>第 3 天　nRMSE</h4><p>SFNO 0.4508，Pangu-Weather 0.4283，OneForecast 0.2618，FuXi 0.3457，FengWu 0.3366，GraphCast 0.2776，STORM 0.3229，WeatherCraft 0.2586</p><p>第三天，WeatherCraft 的集合均值误差降至同期最低，较 OneForecast 低 1.22%。</p><h4>第 5 天　nRMSE</h4><p>SFNO 0.5587，Pangu-Weather 0.5838，OneForecast 0.3920，FuXi 0.4980，FengWu 0.4684，GraphCast 0.4081，STORM 0.4673，WeatherCraft 0.3721</p><p>第五天，OneForecast 与 WeatherCraft 的误差分别为 0.3920 和 0.3721，相对差距扩大到 5.08%。</p><h4>第 10 天　nRMSE</h4><p>SFNO 0.6829，Pangu-Weather 0.7313，OneForecast 0.6594，FuXi 0.7091，FengWu 0.6694，GraphCast 0.6608，STORM 0.7074，WeatherCraft 0.5474</p><p>十天预报时，OneForecast 和 GraphCast 的误差都接近 0.66。WeatherCraft 相比 OneForecast 低 16.99%。</p><h4>第 15 天　nRMSE</h4><p>SFNO 0.7245，Pangu-Weather 0.7715，OneForecast 0.7680，FuXi 0.7716，FengWu 0.7397，GraphCast 0.7569，STORM 0.8017，WeatherCraft 0.5967</p><p>第十五天，确定性模型中 SFNO 误差最低。WeatherCraft 的八成员均值较 SFNO 低 17.64%。</p><h3>怎样判断一组预报是否覆盖了真实天气？</h3><p>fair-CRPS 同时考虑成员与真实天气的偏差及成员间的差异。对预训练模型先做一天、再做两天的 CRPS 微调，检验短期训练能否改善更远期的概率预报。 · 表 2 · 第 7 页</p><h4>第 1 天　fair-CRPS</h4><p>GenCast 0.0510，Tyche 0.0515，WeatherCraft 预训练 0.0602，1 天 CRPS 微调 0.0582，2 天 CRPS 微调 0.0584</p><p>针对一天预报微调后，得分从 0.0602 降到 0.0582。继续做两天微调后，首日得分略有回升。</p><h4>第 3 天　fair-CRPS</h4><p>GenCast 0.0919，Tyche 0.1023，WeatherCraft 预训练 0.1065，1 天 CRPS 微调 0.1017，2 天 CRPS 微调 0.1008</p><p>两天微调后的得分为 0.1008，低于 Tyche 的 0.1023，仍高于 GenCast 的 0.0919。</p><h4>第 5 天　fair-CRPS</h4><p>GenCast 0.1347，Tyche 0.1527，WeatherCraft 预训练 0.1526，1 天 CRPS 微调 0.1457，2 天 CRPS 微调 0.1441</p><p>预训练模型与 Tyche 在第五天的得分几乎相同。两阶段微调把 WeatherCraft 的得分从 0.1526 降至 0.1441。</p><h4>第 10 天　fair-CRPS</h4><p>GenCast 0.2126，Tyche 0.2392，WeatherCraft 预训练 0.2252，1 天 CRPS 微调 0.2197，2 天 CRPS 微调 0.2181</p><p>即使微调只推进两天，第十天的得分仍有所改善。与 GenCast 的差距从 0.0126 缩小至 0.0055。</p><h4>第 15 天　fair-CRPS</h4><p>GenCast 0.2400，Tyche 0.2729，WeatherCraft 预训练 0.2476，1 天 CRPS 微调 0.2436，2 天 CRPS 微调 0.2421</p><p>两天微调后的得分比 Tyche 低 11.3%，比 GenCast 高 0.0021，两者相差不到 1%。</p><h3>按轨迹分叉点分配奖励，对极端事件有多大帮助？</h3><p>在 128 次测试起报上比较两种强化学习方法。临界成功指数（CSI）衡量事件命中情况，同时计入漏报和误报。陆地展示 CSI 增量，海洋展示与参考驱动之间的差距缩小比例。 · 图 5a–b · 第 7 页</p><h4>陆地冷暖事件　平均 CSI 增量</h4><p>标准 GRPO 0.00239，树状 GRPO 0.00554</p><p>对持续至少三天的冷暖事件，树状 GRPO 相对基础模型的 CSI 增量约为标准 GRPO 的 2.32 倍。</p><h4>海洋热浪　CSI 差距缩小比例</h4><p>标准 GRPO 3.13%，树状 GRPO 7.38%</p><p>以 ERA5 驱动海温模型的结果为参照。树状 GRPO 将 CSI 从 0.55605 提至 0.55979，弥合了基础模型与参考结果之间差距的 7.38%。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 7 页</p>
+      <h3>图 5 · 持续极端事件与北太平洋海洋热浪</h3>
+      <p>左侧汇总 128 次测试起报。右侧展示 2020 年 8 月 14 日起报的北太平洋海洋热浪。第 3 至 10 天，树状 GRPO 将整幅区域的 CSI 从 0.571 提至 0.626，框内从 0.630 提至 0.706。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 5 · 持续极端事件与北太平洋海洋热浪" aria-label="放大图 5 · 持续极端事件与北太平洋海洋热浪"><img src="../assets/images/weathercraft-case.webp" alt="图 5 · 持续极端事件与北太平洋海洋热浪" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  
+  <div class="conclusion"><b>结论</b><p>八成员集合均值在中长期预报中表现突出。对整组预报做概率评分时，微调后的第十五天结果接近 GenCast。另一个独立实验显示，利用分叉轨迹分配奖励可以改善持续冷暖事件和海洋热浪预报。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>WeatherCraft</h2><span>CVPR 2027 · 在审　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">Reinforcement-Aligned Probabilistic Weather Forecasting with Discrete Tokens</h3>
+      <p class="authorlist" lang="en">J. Li, Z. Chen, <b>Y. Li</b>, F. Xu, Y. Gao, H. Wu, J. Du, K. Wang</p>
+      
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2611.25570" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="https://github.com/Jinhan-Li/WeatherCraft" target="_blank" rel="noopener noreferrer">代码 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="veincast.html">← 上一篇 · VeinCast</a> <a href="spanworld.html">下一篇 · SpanWorld →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"预报越远，集合均值与单条预报的差距如何变化？","intro":"在 2020 至 2022 年的 1,081 次起报中，对 69 个标准化气象场按纬度加权计算误差。这里选取七个确定性模型的单条预报，与 WeatherCraft 的八成员均值比较。","source":"表 1 · 第 6 页","views":[{"name":"第 1 天","metric":"nRMSE","direction":"down","rows":[["SFNO",0.2751],["Pangu-Weather",0.207],["OneForecast",0.1444],["FuXi",0.1794],["FengWu",0.1943],["GraphCast",0.1546],["STORM",0.1756],["WeatherCraft",0.1453]],"unit":"","decimals":4,"read":"起报后第一天，OneForecast 的误差最低。WeatherCraft 与它相差 0.0009。"},{"name":"第 3 天","metric":"nRMSE","direction":"down","rows":[["SFNO",0.4508],["Pangu-Weather",0.4283],["OneForecast",0.2618],["FuXi",0.3457],["FengWu",0.3366],["GraphCast",0.2776],["STORM",0.3229],["WeatherCraft",0.2586]],"unit":"","decimals":4,"read":"第三天，WeatherCraft 的集合均值误差降至同期最低，较 OneForecast 低 1.22%。"},{"name":"第 5 天","metric":"nRMSE","direction":"down","rows":[["SFNO",0.5587],["Pangu-Weather",0.5838],["OneForecast",0.392],["FuXi",0.498],["FengWu",0.4684],["GraphCast",0.4081],["STORM",0.4673],["WeatherCraft",0.3721]],"unit":"","decimals":4,"read":"第五天，OneForecast 与 WeatherCraft 的误差分别为 0.3920 和 0.3721，相对差距扩大到 5.08%。"},{"name":"第 10 天","metric":"nRMSE","direction":"down","rows":[["SFNO",0.6829],["Pangu-Weather",0.7313],["OneForecast",0.6594],["FuXi",0.7091],["FengWu",0.6694],["GraphCast",0.6608],["STORM",0.7074],["WeatherCraft",0.5474]],"unit":"","decimals":4,"read":"十天预报时，OneForecast 和 GraphCast 的误差都接近 0.66。WeatherCraft 相比 OneForecast 低 16.99%。"},{"name":"第 15 天","metric":"nRMSE","direction":"down","rows":[["SFNO",0.7245],["Pangu-Weather",0.7715],["OneForecast",0.768],["FuXi",0.7716],["FengWu",0.7397],["GraphCast",0.7569],["STORM",0.8017],["WeatherCraft",0.5967]],"unit":"","decimals":4,"read":"第十五天，确定性模型中 SFNO 误差最低。WeatherCraft 的八成员均值较 SFNO 低 17.64%。"}]},{"heading":"怎样判断一组预报是否覆盖了真实天气？","intro":"fair-CRPS 同时考虑成员与真实天气的偏差及成员间的差异。对预训练模型先做一天、再做两天的 CRPS 微调，检验短期训练能否改善更远期的概率预报。","source":"表 2 · 第 7 页","views":[{"name":"第 1 天","metric":"fair-CRPS","direction":"down","rows":[["GenCast",0.051],["Tyche",0.0515],["WeatherCraft 预训练",0.0602],["1 天 CRPS 微调",0.0582],["2 天 CRPS 微调",0.0584]],"unit":"","decimals":4,"read":"针对一天预报微调后，得分从 0.0602 降到 0.0582。继续做两天微调后，首日得分略有回升。"},{"name":"第 3 天","metric":"fair-CRPS","direction":"down","rows":[["GenCast",0.0919],["Tyche",0.1023],["WeatherCraft 预训练",0.1065],["1 天 CRPS 微调",0.1017],["2 天 CRPS 微调",0.1008]],"unit":"","decimals":4,"read":"两天微调后的得分为 0.1008，低于 Tyche 的 0.1023，仍高于 GenCast 的 0.0919。"},{"name":"第 5 天","metric":"fair-CRPS","direction":"down","rows":[["GenCast",0.1347],["Tyche",0.1527],["WeatherCraft 预训练",0.1526],["1 天 CRPS 微调",0.1457],["2 天 CRPS 微调",0.1441]],"unit":"","decimals":4,"read":"预训练模型与 Tyche 在第五天的得分几乎相同。两阶段微调把 WeatherCraft 的得分从 0.1526 降至 0.1441。"},{"name":"第 10 天","metric":"fair-CRPS","direction":"down","rows":[["GenCast",0.2126],["Tyche",0.2392],["WeatherCraft 预训练",0.2252],["1 天 CRPS 微调",0.2197],["2 天 CRPS 微调",0.2181]],"unit":"","decimals":4,"read":"即使微调只推进两天，第十天的得分仍有所改善。与 GenCast 的差距从 0.0126 缩小至 0.0055。"},{"name":"第 15 天","metric":"fair-CRPS","direction":"down","rows":[["GenCast",0.24],["Tyche",0.2729],["WeatherCraft 预训练",0.2476],["1 天 CRPS 微调",0.2436],["2 天 CRPS 微调",0.2421]],"unit":"","decimals":4,"read":"两天微调后的得分比 Tyche 低 11.3%，比 GenCast 高 0.0021，两者相差不到 1%。"}]},{"heading":"按轨迹分叉点分配奖励，对极端事件有多大帮助？","intro":"在 128 次测试起报上比较两种强化学习方法。临界成功指数（CSI）衡量事件命中情况，同时计入漏报和误报。陆地展示 CSI 增量，海洋展示与参考驱动之间的差距缩小比例。","source":"图 5a–b · 第 7 页","views":[{"name":"陆地冷暖事件","metric":"平均 CSI 增量","direction":"up","rows":[["标准 GRPO",0.00239],["树状 GRPO",0.00554]],"unit":"","decimals":5,"read":"对持续至少三天的冷暖事件，树状 GRPO 相对基础模型的 CSI 增量约为标准 GRPO 的 2.32 倍。"},{"name":"海洋热浪","metric":"CSI 差距缩小比例","direction":"up","rows":[["标准 GRPO",3.13],["树状 GRPO",7.38]],"unit":"%","decimals":2,"read":"以 ERA5 驱动海温模型的结果为参照。树状 GRPO 将 CSI 从 0.55605 提至 0.55979，弥合了基础模型与参考结果之间差距的 7.38%。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row current" aria-current="page" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DuplexLedger · 全双工语音智能体的记忆更新与评测 | 李宇轩</title>
+<meta name="description" content="用户把东京的预订改到另一家酒店，转头又和同伴说了几句话。语音助手能及时停下来，还能记对最后的安排吗？DuplexLedger 逐事件记录记忆变化，ACT-Mem 则在冻结语音主干后，学习筛选和检索不同版本的事实。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="DuplexLedger · 全双工语音智能体的记忆更新与评测 | 李宇轩">
+<meta property="og:description" content="用户把东京的预订改到另一家酒店，转头又和同伴说了几句话。语音助手能及时停下来，还能记对最后的安排吗？DuplexLedger 逐事件记录记忆变化，ACT-Mem 则在冻结语音主干后，学习筛选和检索不同版本的事实。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader red">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-duplexledger">← 研究首页</a>
+  <span>06 · DuplexLedger</span>
+  <a href="memprism.html">下一篇 · MemPrism →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">智能体与交互　/　交互评测与记忆</p>
+    <h1>DuplexLedger</h1>
+    <div class="byline"><span>ICLR 2027 · 在审</span><span>第一作者</span><a href="https://arxiv.org/abs/2610.27581" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a href="https://github.com/lyx-researcher/DuplexLedger" target="_blank" rel="noopener noreferrer">代码 ↗</a></div>
+    <h2>全双工语音智能体的记忆更新与评测</h2>
+    <p>用户把东京的预订改到另一家酒店，转头又和同伴说了几句话。语音助手能及时停下来，还能记对最后的安排吗？DuplexLedger 逐事件记录记忆变化，ACT-Mem 则在冻结语音主干后，学习筛选和检索不同版本的事实。</p>
+    <div class="metrics"><div><b>1,094</b><small>中英文合成会话</small></div><div><b>6,564</b><small>问题与行为检查</small></div><div><b>5</b><small>全双工语音模型</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大会话中的交互事件、记忆操作及前后状态"><img src="../assets/images/duplexledger-method.webp" alt="会话中的交互事件、记忆操作及前后状态"></button>
+    <figcaption>图 2 · 会话中的交互事件、记忆操作及前后状态（第 3 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>从一次酒店改订追踪语音助手的记忆</h2>
+  <p class="contribution">我主导构建了这个全双工语音记忆评测基准，用大模型与音频合成技术生成中英文会话，并设计了根据模型发声状态触发打断和简短回应的交互环境。为追踪更正前后的事实，我还设计了 ACT-Mem 记忆模块，冻结语音主干，只训练事件控制器和检索器。</p>
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2 · 初始请求</strong>
+          <button class="mini" data-zoom data-src="../assets/images/duplexledger-method.webp" data-label="图 2 · 会话中的交互事件、记忆操作及前后状态（第 3 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 会话中的交互事件、记忆操作及前后状态（第 3 页）">
+          <img src="../assets/images/duplexledger-method.webp" alt="会话中的交互事件、记忆操作及前后状态"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，记录最初的预订" title="记录最初的预订">01</button><button aria-label="第 2 步，在助手说话时更正" title="在助手说话时更正">02</button><button aria-label="第 3 步，区分更正与插话" title="区分更正与插话">03</button><button aria-label="第 4 步，分别追问现在和最初" title="分别追问现在和最初">04</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/duplexledger-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0.095,0.105,0.376,0.406" class="active">
+         <div class="story">
+          <span class="kicker">01 / 04　<span>图 2 · 初始请求</span></span>
+          <h3>记录最初的预订</h3><p>用户先说，去东京时住樱花酒店。系统按音频时间记录这次请求，把酒店名称写入参考记忆，并保留对应的语音片段。后面即使改了预订，也能查到第一版计划的出处。</p>
+         </div>
+        </article>
+<article data-box="0.28,0.11,0.56,0.61" class="">
+         <div class="story">
+          <span class="kicker">02 / 04　<span>图 2 · 双向音频</span></span>
+          <h3>在助手说话时更正</h3><p>等助手开始回应，用户打断它，把酒店改成枫叶酒店。调度器根据助手实际发声的时间触发打断和简短回应，另设停顿和旁人交谈窗口，分别观察助手何时让出话轮、何时抢话。</p>
+         </div>
+        </article>
+<article data-box="0.095,0.64,0.825,0.9" class="">
+         <div class="story">
+          <span class="kicker">03 / 04　<span>图 2 · 事件记录</span></span>
+          <h3>区分更正与插话</h3><p>把枫叶酒店记为当前值，同时保留它与樱花酒店的替换关系。用户对同伴说的话应被忽略，简短附和也无需改写预订。参考记录逐条标明写入、更新、忽略或保留，以及操作前后的状态。</p>
+         </div>
+        </article>
+<article data-box="0.816,0.1,1,1" class="">
+         <div class="story">
+          <span class="kicker">04 / 04　<span>图 2 · 记忆核验</span></span>
+          <h3>分别追问现在和最初</h3><p>问“现在订了哪家”和“最初订了哪家”，需要检索同一计划的不同版本。回答结束后，Qwen 与 Mistral 先核验参考事实，再判断回答和摘要是否混淆了新旧信息，或误采纳旁人的话。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>能迅速停下来，也能耐心等用户说完吗？</button>
+<button><b>02</b>给同一个语音模型接入不同记忆模块</button>
+<button><b>03</b>哪些记忆操作影响摘要的完整性？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>能迅速停下来，也能耐心等用户说完吗？</h3><p>在 1,094 个会话上比较五个模型。调度规则相同，但不同的发声时机会改变实际触发的交互事件。各项结果按会话取宏平均。 · 表 3 · 第 5 页</p><h4>打断后停声　0.8 秒内停声率</h4><p>MiniCPM-o 4.5 55.69%，Freeze-Omni 45.75%，Moshi 60.79%，PersonaPlex 16.40%，Lychee-FD 90.12%</p><p>Lychee-FD 的停声率为 90.12%，比第二名 Moshi 高 29.33 个百分点。</p><h4>提前开口　提前开口率</h4><p>MiniCPM-o 4.5 18.70%，Freeze-Omni 49.76%，Moshi 66.59%，PersonaPlex 46.64%，Lychee-FD 24.68%</p><p>MiniCPM-o 4.5 提前开口最少。Lychee-FD 更快让出话轮，但提前开口率高出 5.98 个百分点。</p><h4>最新事实　最新值准确率下界</h4><p>MiniCPM-o 4.5 32.08%，Freeze-Omni 26.10%，Moshi 5.80%，PersonaPlex 9.83%，Lychee-FD 54.89%</p><p>把未能判定的回答按失败处理，Lychee-FD 的下界仍超过其他模型的准确率上界。</p><h4>摘要覆盖　摘要事实覆盖率下界</h4><p>MiniCPM-o 4.5 36.91%，Freeze-Omni 1.56%，Moshi 0.39%，PersonaPlex 5.60%，Lychee-FD 19.44%</p><p>摘要任务关注最终保留了多少有效事实。MiniCPM-o 4.5 的下界为 36.91%，高于 Lychee-FD 的上界 31.85%。</p><h3>给同一个语音模型接入不同记忆模块</h3><p>在 40 个会话中固定 MiniCPM-o 4.5、音频和语音识别输入。三种方法最多可向模型提供 800 个词元的证据，使用相同分词器计数。 · 表 4 · 第 8 页</p><h4>回答情况　确认作答率</h4><p>滚动摘要 46.67%，Hybrid RAG 54.58%，ACT-Mem 77.08%</p><p>ACT-Mem 的确认作答率比 Hybrid RAG 高 22.50 个百分点。该指标只看是否作答，答案内容另行核验。</p><h4>证据长度　证据词元数中位数</h4><p>滚动摘要 356.5，Hybrid RAG 684.0，ACT-Mem 84.0</p><p>ACT-Mem 提供的证据长度中位数为 84 个词元，比 Hybrid RAG 少 600 个词元。</p><h3>哪些记忆操作影响摘要的完整性？</h3><p>在 219 个留出会话上，分别替换存储方式、取消两层受话人判断，或移除检索的类型区分。对于无法判定的语义匹配，按全部失败和全部成功计算上下界。 · 表 5 · 第 9 页</p><h4>保守估计　摘要事实覆盖率下界</h4><p>先进先出记忆 24.51%，移除两层受话人判断 23.85%，无类型检索 21.56%，ACT-Mem 39.81%</p><p>完整方法下界为 39.81%，各项消融中最高的上界为 33.52%。</p><h4>宽松估计　摘要事实覆盖率上界</h4><p>先进先出记忆 33.52%，移除两层受话人判断 31.52%，无类型检索 30.19%，ACT-Mem 49.28%</p><p>取消检索的类型区分后，覆盖率上界降至 30.19%。上下界表示语义判定的不确定性，不能用来判断统计显著性。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 10 页</p>
+      <h3>图 5 · 雅思练习计划的更正如何进入摘要</h3>
+      <p>练习计划从周五晚两轮改为周四早四轮，其间穿插四次对旁人说话。ACT-Mem 排除四次插话，把更正连同来源保存下来，最终摘要覆盖了 8 项参考事实中的 5 项。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 5 · 雅思练习计划的更正如何进入摘要" aria-label="放大图 5 · 雅思练习计划的更正如何进入摘要"><img src="../assets/images/duplexledger-case.webp" alt="图 5 · 雅思练习计划的更正如何进入摘要" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case demo">
+ <div><p class="kicker">图 5　/　会话回放</p><h3>哪一版练习计划仍然有效？</h3>
+ <p>按事件顺序查看记忆变化。重点区分用户改口和对旁人说话，最后核对摘要保留了多少信息。</p></div>
+ <div class="memory-trace"><div class="steps" id="events"><button>初次写入</button><button>用户改口</button><button>对旁人说话</button><button>核验摘要</button></div>
+ <div class="memory" aria-live="polite"><b></b><p></p></div></div>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>在外部记忆对比的 40 个会话中，有 27 个能对两套系统共同判定。ACT-Mem 的摘要事实覆盖率比 Hybrid RAG 高 19.34 个百分点，95% 置信区间为 9.77 至 28.86 个百分点。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>DuplexLedger</h2><span>ICLR 2027 · 在审　·　第一作者</span></div>
+    <div>
+      <h3 lang="en">DuplexLedger: Benchmarking Transactional Memory in Full-Duplex Speech Agents</h3>
+      <p class="authorlist" lang="en"><b>Y. Li</b>, X. Guan, K. Li, J. Wang, K. Luo, Y. Xiao, Y. Guo, Z. Chen, L. Lin, K. Wang</p>
+      
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2610.27581" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="https://github.com/lyx-researcher/DuplexLedger" target="_blank" rel="noopener noreferrer">代码 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="argussar.html">← 上一篇 · ArgusSAR</a> <a href="memprism.html">下一篇 · MemPrism →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"能迅速停下来，也能耐心等用户说完吗？","intro":"在 1,094 个会话上比较五个模型。调度规则相同，但不同的发声时机会改变实际触发的交互事件。各项结果按会话取宏平均。","source":"表 3 · 第 5 页","views":[{"name":"打断后停声","metric":"0.8 秒内停声率","direction":"up","rows":[["MiniCPM-o 4.5",55.69],["Freeze-Omni",45.75],["Moshi",60.79],["PersonaPlex",16.4],["Lychee-FD",90.12]],"unit":"%","decimals":2,"read":"Lychee-FD 的停声率为 90.12%，比第二名 Moshi 高 29.33 个百分点。"},{"name":"提前开口","metric":"提前开口率","direction":"down","rows":[["MiniCPM-o 4.5",18.7],["Freeze-Omni",49.76],["Moshi",66.59],["PersonaPlex",46.64],["Lychee-FD",24.68]],"unit":"%","decimals":2,"read":"MiniCPM-o 4.5 提前开口最少。Lychee-FD 更快让出话轮，但提前开口率高出 5.98 个百分点。"},{"name":"最新事实","metric":"最新值准确率下界","direction":"up","rows":[["MiniCPM-o 4.5",32.08],["Freeze-Omni",26.1],["Moshi",5.8],["PersonaPlex",9.83],["Lychee-FD",54.89]],"unit":"%","decimals":2,"read":"把未能判定的回答按失败处理，Lychee-FD 的下界仍超过其他模型的准确率上界。"},{"name":"摘要覆盖","metric":"摘要事实覆盖率下界","direction":"up","rows":[["MiniCPM-o 4.5",36.91],["Freeze-Omni",1.56],["Moshi",0.39],["PersonaPlex",5.6],["Lychee-FD",19.44]],"unit":"%","decimals":2,"read":"摘要任务关注最终保留了多少有效事实。MiniCPM-o 4.5 的下界为 36.91%，高于 Lychee-FD 的上界 31.85%。"}]},{"heading":"给同一个语音模型接入不同记忆模块","intro":"在 40 个会话中固定 MiniCPM-o 4.5、音频和语音识别输入。三种方法最多可向模型提供 800 个词元的证据，使用相同分词器计数。","source":"表 4 · 第 8 页","views":[{"name":"回答情况","metric":"确认作答率","direction":"up","rows":[["滚动摘要",46.67],["Hybrid RAG",54.58],["ACT-Mem",77.08]],"unit":"%","decimals":2,"read":"ACT-Mem 的确认作答率比 Hybrid RAG 高 22.50 个百分点。该指标只看是否作答，答案内容另行核验。"},{"name":"证据长度","metric":"证据词元数中位数","direction":"down","rows":[["滚动摘要",356.5],["Hybrid RAG",684],["ACT-Mem",84]],"unit":"","decimals":1,"read":"ACT-Mem 提供的证据长度中位数为 84 个词元，比 Hybrid RAG 少 600 个词元。"}]},{"heading":"哪些记忆操作影响摘要的完整性？","intro":"在 219 个留出会话上，分别替换存储方式、取消两层受话人判断，或移除检索的类型区分。对于无法判定的语义匹配，按全部失败和全部成功计算上下界。","source":"表 5 · 第 9 页","views":[{"name":"保守估计","metric":"摘要事实覆盖率下界","direction":"up","rows":[["先进先出记忆",24.51],["移除两层受话人判断",23.85],["无类型检索",21.56],["ACT-Mem",39.81]],"unit":"%","decimals":2,"read":"完整方法下界为 39.81%，各项消融中最高的上界为 33.52%。"},{"name":"宽松估计","metric":"摘要事实覆盖率上界","direction":"up","rows":[["先进先出记忆",33.52],["移除两层受话人判断",31.52],["无类型检索",30.19],["ACT-Mem",49.28]],"unit":"%","decimals":2,"read":"取消检索的类型区分后，覆盖率上界降至 30.19%。上下界表示语义判定的不确定性，不能用来判断统计显著性。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row current" aria-current="page" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

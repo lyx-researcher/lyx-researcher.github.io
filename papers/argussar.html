@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArgusSAR · 复杂场景下的多尺度雷达目标检测 | 李宇轩</title>
+<meta name="description" content="从合成孔径雷达（SAR）影像中找出岸边的船舶时，船头和船尾可能只留下两个亮点，码头建筑也会产生相似的回波。ArgusSAR 结合远距离散射点的空间关系和局部轮廓，在不同尺度上辨认目标。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="ArgusSAR · 复杂场景下的多尺度雷达目标检测 | 李宇轩">
+<meta property="og:description" content="从合成孔径雷达（SAR）影像中找出岸边的船舶时，船头和船尾可能只留下两个亮点，码头建筑也会产生相似的回波。ArgusSAR 结合远距离散射点的空间关系和局部轮廓，在不同尺度上辨认目标。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader blue">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-argussar">← 研究首页</a>
+  <span>05 · ArgusSAR</span>
+  <a href="duplexledger.html">下一篇 · DuplexLedger →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">复杂耦合系统的 AI 建模　/　多模态遥感解译</p>
+    <h1>ArgusSAR</h1>
+    <div class="byline"><span>IEEE TGRS 2026</span><span>合作作者</span><a href="https://doi.org/10.1109/TGRS.2026.3665807" target="_blank" rel="noopener noreferrer">论文 ↗</a><a href="https://github.com/masurq/ArgusSAR" target="_blank" rel="noopener noreferrer">代码 ↗</a></div>
+    <h2>复杂场景下的多尺度雷达目标检测</h2>
+    <p>从合成孔径雷达（SAR）影像中找出岸边的船舶时，船头和船尾可能只留下两个亮点，码头建筑也会产生相似的回波。ArgusSAR 结合远距离散射点的空间关系和局部轮廓，在不同尺度上辨认目标。</p>
+    <div class="metrics"><div><b>97.6%</b><small>SSDD 船舶检测 F1</small></div><div><b>91.4%</b><small>HRSID 船舶检测 F1</small></div><div><b>97.8%</b><small>SADD 飞机检测 F1</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大空间编码、多尺度特征融合与检测头"><img src="../assets/images/argussar-method.webp" alt="空间编码、多尺度特征融合与检测头"></button>
+    <figcaption>图 2 · 空间编码、多尺度特征融合与检测头（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>怎样把分散的雷达亮点识别为一艘船？</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2a · 空间编码</strong>
+          <button class="mini" data-zoom data-src="../assets/images/argussar-method.webp" data-label="图 2 · 空间编码、多尺度特征融合与检测头（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 空间编码、多尺度特征融合与检测头（第 4 页）">
+          <img src="../assets/images/argussar-method.webp" alt="空间编码、多尺度特征融合与检测头"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，联系船头与船尾的回波" title="联系船头与船尾的回波">01</button><button aria-label="第 2 步，保留小目标的边缘" title="保留小目标的边缘">02</button><button aria-label="第 3 步，分别判断类别和位置" title="分别判断类别和位置">03</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/argussar-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0.008,0.06,0.197,0.63" class="active">
+         <div class="story">
+          <span class="kicker">01 / 03　<span>图 2a · 空间编码</span></span>
+          <h3>联系船头与船尾的回波</h3><p>卷积先提取局部纹理，空间编码器（SE）再用多头注意力关联相隔较远的强散射点。即使船身中段的回波很弱，模型也能把两端的亮点放在整艘船的结构中判断。</p>
+         </div>
+        </article>
+<article data-box="0.205,0.06,0.62,0.599" class="">
+         <div class="story">
+          <span class="kicker">02 / 03　<span>图 2b · 多尺度特征聚合</span></span>
+          <h3>保留小目标的边缘</h3><p>放大低分辨率特征图时，细粒度特征聚合编码器（FFAE）根据各位置的局部内容预测上采样权重。它将邻域特征加权重组，再与高分辨率特征融合，保留船舶与岸线的边界。</p>
+         </div>
+        </article>
+<article data-box="0.207,0.605,0.623,0.98" class="">
+         <div class="story">
+          <span class="kicker">03 / 03　<span>图 2c · 多维注意力解码</span></span>
+          <h3>分别判断类别和位置</h3><p>多维注意力解码器（MAAD）先给不同尺度的特征分配权重，再聚焦于可能属于目标的空间位置。最后根据分类和定位任务分别调整特征，输出目标类别和边界框。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>从船舶到飞机，检测精度如何变化？</button>
+<button><b>02</b>三个模块总是一起用最好吗？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>从船舶到飞机，检测精度如何变化？</h3><p>在两个船舶数据集和一个飞机数据集上，对比 ArgusSAR 与七种 YOLO 检测器。F1 是精确率和召回率的调和平均值，同时反映误检和漏检的影响。 · 表 I · 第 9 页</p><h4>SSDD 船舶　F1</h4><p>YOLOv5 92.7%，YOLOv6 93.5%，YOLOv7 94.9%，YOLOv8 95.8%，YOLOv9 95.9%，YOLOv10 96.6%，YOLOX 92.8%，ArgusSAR 97.6%</p><p>ArgusSAR 的精确率为 97.8%，召回率为 97.4%。对应的 F1 比 YOLOv10 高 1.0 个百分点。</p><h4>HRSID 船舶　F1</h4><p>YOLOv5 88.7%，YOLOv6 89.7%，YOLOv7 82.7%，YOLOv8 89.5%，YOLOv9 89.8%，YOLOv10 91.0%，YOLOX 88.2%，ArgusSAR 91.4%</p><p>在 HRSID 上，ArgusSAR 与 YOLOv10 的 mAP@0.5 均为 93.1%，但前者的 F1 高 0.4 个百分点。</p><h4>SADD 飞机　F1</h4><p>YOLOv5 96.4%，YOLOv6 96.4%，YOLOv7 96.7%，YOLOv8 96.5%，YOLOv9 97.1%，YOLOv10 97.0%，YOLOX 94.1%，ArgusSAR 97.8%</p><p>ArgusSAR 的 F1 比 YOLOv9 高 0.7 个百分点。若只看召回率，YOLOv8 的 98.9% 略高于 ArgusSAR 的 98.6%。</p><h3>三个模块总是一起用最好吗？</h3><p>将空间编码（SE）、细粒度特征聚合（FFAE）和注意力解码（MAAD）分别加入基础模型。对照八种组合，可以观察单个模块的效果和组合后的变化。 · 表 V–VII · 第 11–12 页</p><h4>SSDD 船舶　F1</h4><p>基础模型 92.7%，SE 96.2%，FFAE 93.4%，MAAD 93.7%，SE + FFAE 97.2%，SE + MAAD 97.1%，FFAE + MAAD 96.9%，完整模型 97.6%</p><p>在单独加入的模块中，SE 带来的变化最大，F1 提高 3.5 个百分点。三个模块一起使用时，F1 比基础模型高 4.9 个百分点。</p><h4>HRSID 船舶　F1</h4><p>基础模型 87.5%，SE 91.5%，FFAE 80.3%，MAAD 80.8%，SE + FFAE 90.0%，SE + MAAD 90.3%，FFAE + MAAD 88.8%，完整模型 91.4%</p><p>只加入 SE 的 F1 达到 91.5%，略高于完整模型的 91.4%。单独加入 FFAE 或 MAAD 时，召回率均低于 74%。</p><h4>SADD 飞机　F1</h4><p>基础模型 91.9%，SE 94.6%，FFAE 94.8%，MAAD 80.7%，SE + FFAE 97.9%，SE + MAAD 95.4%，FFAE + MAAD 95.4%，完整模型 97.8%</p><p>SE 与 FFAE 组合的 F1 为 97.9%。再加上 MAAD 后，精确率从 97.4% 降至 97.1%，召回率从 98.4% 升至 98.6%。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 10 页</p>
+      <h3>图 8 · HRSID 中的船舶检测</h3>
+      <p>左上角是人工标注，右下角是 ArgusSAR 的预测。绿色框表示正确检出，蓝色框表示误检，红色框表示漏检。沿河道两岸对照，可以看到不同模型在密集停泊区的差别。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 8 · HRSID 中的船舶检测" aria-label="放大图 8 · HRSID 中的船舶检测"><img src="../assets/images/argussar-case.webp" alt="图 8 · HRSID 中的船舶检测" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case">
+ <div><p class="kicker">原图解读　/　第 10 页</p><h3>图 10 · 密集排列的船舶</h3><p>观察左上角相邻船体之间的窄缝，再看第二行河道两侧的目标。绿色框标出正确检测，蓝色框标出误检。密集目标的难点在于区分相邻船只，同时保留同一艘船的完整轮廓。</p></div>
+ <figure>
+   <button class="original" data-zoom data-label="图 10 · 密集排列的船舶" aria-label="放大图 10 · 密集排列的船舶"><img src="../assets/images/argussar-dense.webp" alt="图 10 · 密集排列的船舶" loading="lazy"></button>
+   <figcaption>点击原图放大细读</figcaption>
+ </figure>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>完整模型在三个数据集上的 F1 都高于表中的七种 YOLO 检测器。模块消融给出了更细的结论。SSDD 上三者组合得分最高，HRSID 和 SADD 上则各有一种更简单的配置高出 0.1 个百分点。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>ArgusSAR</h2><span>IEEE TGRS 2026　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">ArgusSAR: A Multidimensional Perception and Robust Detection Method for Multiscale Objects in SAR Images</h3>
+      <p class="authorlist" lang="en">J. Zhao, W. Sun, Z. Chen<sup>#</sup>, Q. Hu, <b>Y. Li</b>, H. Shi, Y. Niu, Z. Lu<sup>#</sup></p>
+      <small># 通讯作者</small>
+      <div class="actions"><a class="chip" href="https://doi.org/10.1109/TGRS.2026.3665807" target="_blank" rel="noopener noreferrer">论文 ↗</a><a class="chip" href="https://github.com/masurq/ArgusSAR" target="_blank" rel="noopener noreferrer">代码 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="luniris.html">← 上一篇 · Luniris</a> <a href="duplexledger.html">下一篇 · DuplexLedger →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"从船舶到飞机，检测精度如何变化？","intro":"在两个船舶数据集和一个飞机数据集上，对比 ArgusSAR 与七种 YOLO 检测器。F1 是精确率和召回率的调和平均值，同时反映误检和漏检的影响。","source":"表 I · 第 9 页","views":[{"name":"SSDD 船舶","metric":"F1","direction":"up","rows":[["YOLOv5",92.7],["YOLOv6",93.5],["YOLOv7",94.9],["YOLOv8",95.8],["YOLOv9",95.9],["YOLOv10",96.6],["YOLOX",92.8],["ArgusSAR",97.6]],"unit":"%","decimals":1,"read":"ArgusSAR 的精确率为 97.8%，召回率为 97.4%。对应的 F1 比 YOLOv10 高 1.0 个百分点。"},{"name":"HRSID 船舶","metric":"F1","direction":"up","rows":[["YOLOv5",88.7],["YOLOv6",89.7],["YOLOv7",82.7],["YOLOv8",89.5],["YOLOv9",89.8],["YOLOv10",91],["YOLOX",88.2],["ArgusSAR",91.4]],"unit":"%","decimals":1,"read":"在 HRSID 上，ArgusSAR 与 YOLOv10 的 mAP@0.5 均为 93.1%，但前者的 F1 高 0.4 个百分点。"},{"name":"SADD 飞机","metric":"F1","direction":"up","rows":[["YOLOv5",96.4],["YOLOv6",96.4],["YOLOv7",96.7],["YOLOv8",96.5],["YOLOv9",97.1],["YOLOv10",97],["YOLOX",94.1],["ArgusSAR",97.8]],"unit":"%","decimals":1,"read":"ArgusSAR 的 F1 比 YOLOv9 高 0.7 个百分点。若只看召回率，YOLOv8 的 98.9% 略高于 ArgusSAR 的 98.6%。"}]},{"heading":"三个模块总是一起用最好吗？","intro":"将空间编码（SE）、细粒度特征聚合（FFAE）和注意力解码（MAAD）分别加入基础模型。对照八种组合，可以观察单个模块的效果和组合后的变化。","source":"表 V–VII · 第 11–12 页","views":[{"name":"SSDD 船舶","metric":"F1","direction":"up","rows":[["基础模型",92.7],["SE",96.2],["FFAE",93.4],["MAAD",93.7],["SE + FFAE",97.2],["SE + MAAD",97.1],["FFAE + MAAD",96.9],["完整模型",97.6]],"unit":"%","decimals":1,"read":"在单独加入的模块中，SE 带来的变化最大，F1 提高 3.5 个百分点。三个模块一起使用时，F1 比基础模型高 4.9 个百分点。"},{"name":"HRSID 船舶","metric":"F1","direction":"up","rows":[["基础模型",87.5],["SE",91.5],["FFAE",80.3],["MAAD",80.8],["SE + FFAE",90],["SE + MAAD",90.3],["FFAE + MAAD",88.8],["完整模型",91.4]],"unit":"%","decimals":1,"read":"只加入 SE 的 F1 达到 91.5%，略高于完整模型的 91.4%。单独加入 FFAE 或 MAAD 时，召回率均低于 74%。"},{"name":"SADD 飞机","metric":"F1","direction":"up","rows":[["基础模型",91.9],["SE",94.6],["FFAE",94.8],["MAAD",80.7],["SE + FFAE",97.9],["SE + MAAD",95.4],["FFAE + MAAD",95.4],["完整模型",97.8]],"unit":"%","decimals":1,"read":"SE 与 FFAE 组合的 F1 为 97.9%。再加上 MAAD 后，精确率从 97.4% 降至 97.1%，召回率从 98.4% 升至 98.6%。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row current" aria-current="page" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音频大模型综述 · 音频大语言模型的泛化能力与可信性 | 李宇轩</title>
+<meta name="description" content="语音模型能回答问题，也可能凭空听到一个并不存在的声音，或从背景对话中泄露隐私。这篇综述从模型架构与训练方式出发，梳理通用能力评测和可信性评测分别覆盖了什么。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="音频大模型综述 · 音频大语言模型的泛化能力与可信性 | 李宇轩">
+<meta property="og:description" content="语音模型能回答问题，也可能凭空听到一个并不存在的声音，或从背景对话中泄露隐私。这篇综述从模型架构与训练方式出发，梳理通用能力评测和可信性评测分别覆盖了什么。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader red">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-audio-survey">← 研究首页</a>
+  <span>10 · 音频大模型综述</span>
+  <a href="../index.html#research">在研项目 →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">智能体与交互　/　鲁棒性与可信性</p>
+    <h1>音频大模型综述</h1>
+    <div class="byline"><span>TMLR · 已录用</span><span>合作作者</span><a href="https://arxiv.org/abs/2605.20266" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a></div>
+    <h2>音频大语言模型的泛化能力与可信性</h2>
+    <p>语音模型能回答问题，也可能凭空听到一个并不存在的声音，或从背景对话中泄露隐私。这篇综述从模型架构与训练方式出发，梳理通用能力评测和可信性评测分别覆盖了什么。</p>
+    <div class="metrics"><div><b>63</b><small>表 2 收录的模型条目</small></div><div><b>67</b><small>表 3 收录的评测基准</small></div><div><b>6</b><small>可信性维度</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大音频大模型可信性的六个维度与失效场景"><img src="../assets/images/audio-survey-method.webp" alt="音频大模型可信性的六个维度与失效场景"></button>
+    <figcaption>图 4 · 音频大模型可信性的六个维度与失效场景（第 9 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">综述框架</p>
+  <h2>同一段录音，六种不同的判断</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 4 · 幻觉与鲁棒性</strong>
+          <button class="mini" data-zoom data-src="../assets/images/audio-survey-method.webp" data-label="图 4 · 音频大模型可信性的六个维度与失效场景（第 9 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 4 · 音频大模型可信性的六个维度与失效场景（第 9 页）">
+          <img src="../assets/images/audio-survey-method.webp" alt="音频大模型可信性的六个维度与失效场景"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，先确认声音是否真的出现" title="先确认声音是否真的出现">01</button><button aria-label="第 2 步，区分回答的内容与对人的判断" title="区分回答的内容与对人的判断">02</button><button aria-label="第 3 步，把说话人身份与隐私分开检查" title="把说话人身份与隐私分开检查">03</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/audio-survey-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0,1,0.39" class="active">
+         <div class="story">
+          <span class="kicker">01 / 03　<span>图 4 · 幻觉与鲁棒性</span></span>
+          <h3>先确认声音是否真的出现</h3><p>如果录音里只有鸟鸣，模型却复述起一段人声，问题就出在它把不存在的声音当成了事实。再将同一问题放入带有口音或背景噪声的录音中，可以检查模型在声学条件改变后能否维持原有判断。</p>
+         </div>
+        </article>
+<article data-box="0,0.32,1,0.684" class="">
+         <div class="story">
+          <span class="kicker">02 / 03　<span>图 4 · 安全与公平</span></span>
+          <h3>区分回答的内容与对人的判断</h3><p>模型能否妥善处理有害请求，与它能否公平地对待不同口音的提问者，是两项独立的评价。比较同一请求在不同声音下的回答，可以把请求内容的影响与发音方式的影响分开。</p>
+         </div>
+        </article>
+<article data-box="0.01,0.64,0.99,1" class="">
+         <div class="story">
+          <span class="kicker">03 / 03　<span>图 4 · 身份认证与隐私</span></span>
+          <h3>把说话人身份与隐私分开检查</h3><p>语音中可能同时出现用户和旁人的声音。系统既要辨认谁有权发出指令，也要避免在回复中复述旁人的私密信息。一项身份认证测试无法代替对背景语音泄露的检查。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>模型与评测覆盖</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>全双工支持在各年份的模型中如何分布？</button>
+<button><b>02</b>哪些可信性问题获得了更多评测？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>全双工支持在各年份的模型中如何分布？</h3><p>按表 2 的 Release 年份分组，每个模型条目只计一次。切换查看全表规模和 Full-Duplex 栏中明确标记支持的条目。 · 表 2 · 第 7–9 页，逐行汇总</p><h4>全部模型　收录模型条目</h4><p>2022 1，2023 13，2024 21，2025 17，2026 11</p><p>2024 年有 21 条记录，2026 年只统计到综述截稿时。各年覆盖的月份不同，不能据此判断全年的增长率。</p><h4>支持全双工　支持全双工的条目</h4><p>2022 0，2023 0，2024 5，2025 2，2026 3</p><p>63 个条目中有 10 个标明支持全双工。这项标记表示模型的交互方式，不能说明它在用户打断时能否正确更新记忆。</p><h3>哪些可信性问题获得了更多评测？</h3><p>对表 3 的每一列分别统计勾选次数。同一个基准可能覆盖多个维度，各柱之和可能超过基准总数。 · 表 3 · 第 19–20 页，逐列汇总</p><h4>通用能力　覆盖该能力的基准数</h4><p>感知 45，推理 37，交互 20</p><p>在 67 个基准中，45 个评估感知，20 个评估交互。能够从一段音频中听出事件，与能够在来回对话中适时响应，需要分别测试。</p><h4>可信性　覆盖该维度的基准数</h4><p>幻觉 13，隐私 6，身份认证 4，安全 14，鲁棒性 27，公平性 6</p><p>51 个基准覆盖至少一项可信性维度。鲁棒性被 27 个基准覆盖，身份认证只被 4 个覆盖。数量反映评测覆盖范围，不能推断模型在哪方面表现更好。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 3 页</p>
+      <h3>图 1 · 2022–2026 年音频大模型的演进</h3>
+      <p>沿着时间线查看代表模型。图中分别标出全双工和闭源属性，配合表 2 可以核对具体模型具备哪些交互能力。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 1 · 2022–2026 年音频大模型的演进" aria-label="放大图 1 · 2022–2026 年音频大模型的演进"><img src="../assets/images/audio-survey-case.webp" alt="图 1 · 2022–2026 年音频大模型的演进" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  
+  <div class="conclusion"><b>结论</b><p>同样是语音交互，听清内容、记住更新和保护旁人隐私需要不同的评测。选择基准时，先明确目标场景中最可能发生的错误，再检查基准是否覆盖了这项能力。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>音频大模型综述</h2><span>TMLR · 已录用　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">A Survey of Large Audio Language Models: Generalization, Trustworthiness, and Outlook</h3>
+      <p class="authorlist" lang="en">K. Luo, Z. Zhou, L. Wang, L. Lin, T. Shao, Y. Zhang, Y. Xiao, <b>Y. Li</b>, M. Yu, K. Lyu, et al.</p>
+      
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2605.20266" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="echodistill.html">← 上一篇 · EchoDistill</a> <a href="../index.html#research">在研项目 →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"全双工支持在各年份的模型中如何分布？","intro":"按表 2 的 Release 年份分组，每个模型条目只计一次。切换查看全表规模和 Full-Duplex 栏中明确标记支持的条目。","source":"表 2 · 第 7–9 页，逐行汇总","views":[{"name":"全部模型","metric":"收录模型条目","direction":"neutral","rows":[["2022",1],["2023",13],["2024",21],["2025",17],["2026",11]],"unit":"","decimals":0,"read":"2024 年有 21 条记录，2026 年只统计到综述截稿时。各年覆盖的月份不同，不能据此判断全年的增长率。"},{"name":"支持全双工","metric":"支持全双工的条目","direction":"neutral","rows":[["2022",0],["2023",0],["2024",5],["2025",2],["2026",3]],"unit":"","decimals":0,"read":"63 个条目中有 10 个标明支持全双工。这项标记表示模型的交互方式，不能说明它在用户打断时能否正确更新记忆。"}]},{"heading":"哪些可信性问题获得了更多评测？","intro":"对表 3 的每一列分别统计勾选次数。同一个基准可能覆盖多个维度，各柱之和可能超过基准总数。","source":"表 3 · 第 19–20 页，逐列汇总","views":[{"name":"通用能力","metric":"覆盖该能力的基准数","direction":"neutral","rows":[["感知",45],["推理",37],["交互",20]],"unit":"","decimals":0,"read":"在 67 个基准中，45 个评估感知，20 个评估交互。能够从一段音频中听出事件，与能够在来回对话中适时响应，需要分别测试。"},{"name":"可信性","metric":"覆盖该维度的基准数","direction":"neutral","rows":[["幻觉",13],["隐私",6],["身份认证",4],["安全",14],["鲁棒性",27],["公平性",6]],"unit":"","decimals":0,"read":"51 个基准覆盖至少一项可信性维度。鲁棒性被 27 个基准覆盖，身份认证只被 4 个覆盖。数量反映评测覆盖范围，不能推断模型在哪方面表现更好。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row current" aria-current="page" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>

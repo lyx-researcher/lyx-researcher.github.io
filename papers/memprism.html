@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemPrism · 围绕当前任务组织长程交互记忆 | 李宇轩</title>
+<meta name="description" content="在巴黎找一家可以免费取消的酒店，价格、条款和房型散落在先前浏览过的页面里。MemPrism 让智能体按当前问题选择历史记录的组织方式，把候选酒店和取消条件排在一起，再交给视觉语言模型决定下一步操作。">
+<meta name="author" content="李宇轩 · Yuxuan Li">
+<meta property="og:title" content="MemPrism · 围绕当前任务组织长程交互记忆 | 李宇轩">
+<meta property="og:description" content="在巴黎找一家可以免费取消的酒店，价格、条款和房型散落在先前浏览过的页面里。MemPrism 让智能体按当前问题选择历史记录的组织方式，把候选酒店和取消条件排在一起，再交给视觉语言模型决定下一步操作。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('yx-coupling-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/reader.js"></script>
+<noscript><style>.sheet,.experiments,.exp-arrows,.cue,.track,.demo{display:none!important}.scenes article{opacity:1;min-height:0}</style></noscript>
+</head>
+<body class="reader red">
+<a href="#overview" class="skip">跳到正文</a>
+<header><div class="head wrap">
+<a class="brand" href="../index.html#profile" aria-label="李宇轩，回到个人介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>李宇轩</b></a>
+<nav aria-label="论文导览"><a href="#method">方法</a><a href="#results">结果</a><a href="#authors">作者</a></nav><div class="switches"><button id="contents" aria-haspopup="dialog"><span class="tags">论文目录</span><span class="more">目录</span></button><button id="mode" aria-pressed="false" aria-label="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div id="progress"></div></header>
+<main id="paper">
+<div class="jump wrap">
+  <a href="../index.html#card-memprism">← 研究首页</a>
+  <span>07 · MemPrism</span>
+  <a href="think2listen.html">下一篇 · Think2Listen →</a>
+</div>
+<section class="wrap hero-article" id="overview">
+  <div>
+    <p class="kicker">智能体与交互　/　交互评测与记忆</p>
+    <h1>MemPrism</h1>
+    <div class="byline"><span>WWW 2027 · 在审</span><span>合作作者</span><a href="https://arxiv.org/abs/2608.06745" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a href="https://github.com/Feld-maxiu/MemPrism" target="_blank" rel="noopener noreferrer">代码 ↗</a></div>
+    <h2>围绕当前任务组织长程交互记忆</h2>
+    <p>在巴黎找一家可以免费取消的酒店，价格、条款和房型散落在先前浏览过的页面里。MemPrism 让智能体按当前问题选择历史记录的组织方式，把候选酒店和取消条件排在一起，再交给视觉语言模型决定下一步操作。</p>
+    <div class="metrics"><div><b>4</b><small>历史记录的关系类型</small></div><div><b>3</b><small>网页与具身任务基准</small></div><div><b>+10.00</b><small>ALFWorld 成功率提升（百分点）</small></div></div>
+  </div>
+  <figure>
+    <button class="original" data-zoom aria-label="放大从历史记录中组织当前任务所需的关系"><img src="../assets/images/memprism-method.webp" alt="从历史记录中组织当前任务所需的关系"></button>
+    <figcaption>图 2 · 从历史记录中组织当前任务所需的关系（第 4 页）</figcaption>
+  </figure>
+</section>
+<section id="method" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究方法</p>
+  <h2>怎样把浏览记录整理成一张酒店对照表？</h2>
+  
+  <p class="cue">滚动页面或按 <kbd>←</kbd> <kbd>→</kbd> 切换步骤，图中会同步定位。</p>
+  <div class="walk">
+    <div class="sticky">
+      <div class="frame">
+        <div class="controls">
+          <strong id="part">图 2 · 历史存储</strong>
+          <button class="mini" data-zoom data-src="../assets/images/memprism-method.webp" data-label="图 2 · 从历史记录中组织当前任务所需的关系（第 4 页）">查看全图　⤢</button>
+        </div>
+        <button class="stage" aria-label="放大查看论文方法原图" data-zoom data-label="图 2 · 从历史记录中组织当前任务所需的关系（第 4 页）">
+          <img src="../assets/images/memprism-method.webp" alt="从历史记录中组织当前任务所需的关系"><i class="shade" aria-hidden="true"></i>
+        </button>
+        <div class="track">
+          <button class="circle" id="prev" aria-label="上一步">‹</button>
+          <div class="rail"><button aria-label="第 1 步，保留原始交互" title="保留原始交互">01</button><button aria-label="第 2 步，选择比较依据" title="选择比较依据">02</button><button aria-label="第 3 步，让条件一目了然" title="让条件一目了然">03</button><button aria-label="第 4 步，用任务反馈训练视图策略" title="用任务反馈训练视图策略">04</button></div>
+          <button class="circle" id="next" aria-label="下一步">›</button>
+          <div class="locator" aria-hidden="true"><img src="../assets/images/memprism-method.webp" alt=""><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scenes"><article data-box="0,0,0.26,0.68" class="active">
+         <div class="story">
+          <span class="kicker">01 / 04　<span>图 2 · 历史存储</span></span>
+          <h3>保留原始交互</h3><p>智能体浏览酒店列表，又分别打开几家酒店的详情页。每一步看到的页面、执行的操作和得到的反馈都按时间保存。后续任务改变时，仍能回到同一份历史，重新选择有用的信息。</p>
+         </div>
+        </article>
+<article data-box="0.263,0,0.666,0.68" class="">
+         <div class="story">
+          <span class="kicker">02 / 04　<span>图 2 · 关系选择</span></span>
+          <h3>选择比较依据</h3><p>当前目标是找到巴黎可免费取消的酒店。视图策略决定按实体状态、时间顺序、操作效果或依赖关系组织记录，同时选择回看多长时间、保留哪些操作结果，以及展示多少细节。</p>
+         </div>
+        </article>
+<article data-box="0.668,0,1,0.68" class="">
+         <div class="story">
+          <span class="kicker">03 / 04　<span>图 2 · 工作记忆</span></span>
+          <h3>让条件一目了然</h3><p>按酒店逐行对齐价格和取消条款。Hilton 每晚 280 美元，条款未知，Orchid 不支持免费取消，Sheraton 每晚 320 美元且明确支持。模型读取这张临时图表时，原有历史保持不变。</p>
+         </div>
+        </article>
+<article data-box="0,0.69,1,0.99" class="">
+         <div class="story">
+          <span class="kicker">04 / 04　<span>图 2 · 策略学习</span></span>
+          <h3>用任务反馈训练视图策略</h3><p>先用监督微调学习怎样为当前操作选择视图，再通过 GRPO 比较同一任务下不同视图带来的回报。执行网页操作的视觉语言模型保持冻结，训练集中在如何向它呈现历史。</p>
+         </div>
+        </article>
+</div>
+  </div>
+ </div>
+</section>
+<section id="results" class="chapter">
+ <div class="wrap">
+  <p class="kicker">研究发现</p>
+  <div class="results-heading">
+    <h2>实验结果与对照</h2>
+    <div class="exp-arrows">
+      <button class="circle" id="back" aria-label="上一组对照">‹</button>
+      <span id="count"></span>
+      <button class="circle" id="forward" aria-label="下一组对照">›</button>
+    </div>
+  </div>
+  <div id="experiment" class="experiments" role="group" aria-label="切换研究问题"><button><b>01</b>网页操作和具身任务各有多少改善？</button>
+<button><b>02</b>换成图像，还是动态选择历史？</button>
+<button><b>03</b>更换执行模型后，原来的策略还能用吗？</button>
+<button><b>04</b>轨迹变长后，成功率和提示长度如何变化？</button>
+</div>
+  <div class="sheet">
+    <div class="reading-intro">
+      <div class="exp-meta"><span class="kicker" id="number"></span><span id="source"></span></div>
+      <h3 id="finding"></h3>
+      <p id="condition"></p>
+      <p class="insight" id="read" aria-live="polite"></p>
+    </div>
+    <div class="graph">
+      <div class="steps" id="views" role="group" aria-label="切换指标或条件"></div>
+      <div class="chartitle"><b id="metric"></b>
+        <div class="viewmode">
+          <button id="bars" aria-pressed="true">图表</button>
+          <button id="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div class="chart-down"><span id="how"></span><a id="download">下载 CSV ↓</a></div>
+    </div>
+  </div>
+  <noscript><h3>网页操作和具身任务各有多少改善？</h3><p>固定执行任务的 Qwen2.5-VL-7B-Instruct。Mind2Web 按单步操作是否正确计分，ALFWorld 和 EB-ALFRED 则评估整个任务能否完成。 · 表 1 · 第 5 页</p><h4>Mind2Web　操作准确率</h4><p>无外部记忆 8.9%，LangMem 9.4%，MemoryOS 8.6%，MemPrism · SFT 11.2%，MemPrism · SFT+GRPO 12.8%</p><p>监督微调后为 11.2%，加入 GRPO 后达到 12.8%，比无外部记忆高 3.9 个百分点。</p><h4>ALFWorld　任务成功率</h4><p>无外部记忆 33.6%，LangMem 35.8%，MemoryOS 38.5%，MemPrism · SFT 34.3%，MemPrism · SFT+GRPO 41.4%</p><p>仅用监督微调时，成功率低于 MemoryOS。加入 GRPO 后达到 41.4%，超过 MemoryOS 2.9 个百分点。</p><h4>EB-ALFRED　任务成功率</h4><p>无外部记忆 13.0%，LangMem 15.5%，MemoryOS 14.0%，MemPrism · SFT 19.5%，MemPrism · SFT+GRPO 22.5%</p><p>加入 GRPO 后成功率从 19.5% 升至 22.5%，比 LangMem 高 7.0 个百分点。</p><h3>换成图像，还是动态选择历史？</h3><p>在 ALFWorld 上固定任务模型，分别考察历史的组织方式、呈现形式和视图选择策略。图像视图把文字与结构化信息渲染成图，再交给模型阅读。 · 图 4b–d · 第 7 页</p><h4>组织与呈现　任务成功率</h4><p>固定 · 文本 30.00%，固定 · 图像 32.86%，动态 · 文本 37.14%，动态 · 图像 41.43%</p><p>同样用图像呈现，动态组织比固定组织高 8.57 个百分点。动态组织下，图像又比文本高 4.29 个百分点。</p><h4>固定关系　任务成功率</h4><p>操作效果 27.14%，依赖关系 30.71%，实体状态 31.43%，时间顺序 32.86%，MemPrism 41.43%</p><p>将整套视图配置固定时，按时间顺序回看历史表现最好。动态策略可以随决策步骤切换组织方式。</p><h4>训练方法　任务成功率</h4><p>按频率随机选择 30.71%，监督微调 34.29%，监督微调 + GRPO 41.43%</p><p>随机策略按视图出现的频率抽样。引入任务反馈的策略比单独监督微调高 7.14 个百分点。</p><h3>更换执行模型后，原来的策略还能用吗？</h3><p>在 ALFWorld 上沿用同一份视图策略参数，直接换用另外三种视觉语言模型。每次都与该模型读取完整历史的结果比较，词元用量也在同一模型内计算。 · 图 7 · 第 8 页</p><h4>Qwen2.5-VL-7B　任务成功率</h4><p>完整历史 31.43%，MemPrism 41.43%</p><p>这是训练时配合使用的模型。成功率提升 10.00 个百分点，平均提示词元用量减少 33.65%。</p><h4>Qwen3-VL-4B　任务成功率</h4><p>完整历史 39.17%，MemPrism 41.43%</p><p>替换为 Qwen3-VL-4B 后，成功率提升 2.26 个百分点，平均提示词元用量减少 30.64%。</p><h4>Qwen2.5-VL-3B　任务成功率</h4><p>完整历史 16.30%，MemPrism 21.42%</p><p>用较小的 3B 模型执行任务，成功率提升 5.12 个百分点，平均提示词元用量约减少 43.9%。</p><h4>MiniCPM-V-2.6　任务成功率</h4><p>完整历史 14.17%，MemPrism 23.57%</p><p>成功率提升 9.40 个百分点。与该模型读取完整历史相比，平均提示词元用量减少 48.15%。</p><h3>轨迹变长后，成功率和提示长度如何变化？</h3><p>用 ALFWorld 轨迹的累计步数上限分组，对比完整历史与 MemPrism。成功率来自相应长度范围内的全部轨迹。 · 图 6 · 第 8 页</p><h4>最多 15 步　任务成功率</h4><p>完整历史 16.0%，MemPrism 24.3%</p><p>累计上限为 15 步时，MemPrism 的任务成功率比完整历史高 8.3 个百分点。</p><h4>最多 50 步　任务成功率</h4><p>完整历史 31.4%，MemPrism 41.4%</p><p>当轨迹上限放宽到 50 步，两者的成功率差距扩大到 10.0 个百分点。</p><h4>50 步内的提示长度　平均提示词元数</h4><p>完整历史 1201，MemPrism 797</p><p>在相同的累计步数范围内，MemPrism 的提示长度平均减少 404 个词元，约为 33.6%。</p></noscript>
+  <div class="case">
+    <div>
+      <p class="kicker">原图解读　/　第 6 页</p>
+      <h3>图 3 · 第 18 步还要再点一次“同意条款”吗？</h3>
+      <p>在护照预约页面，第 12 至 17 步的条款框一直未勾选，到第 18 步已经勾选。按实体整理状态后，智能体能核对短信提醒仍处于关闭状态，直接点击“核对预约”，避免重复点击取消勾选。</p>
+    </div>
+    <figure>
+      <button class="original" data-zoom data-label="图 3 · 第 18 步还要再点一次“同意条款”吗？" aria-label="放大图 3 · 第 18 步还要再点一次“同意条款”吗？"><img src="../assets/images/memprism-case.webp" alt="图 3 · 第 18 步还要再点一次“同意条款”吗？" loading="lazy"></button>
+      <figcaption>点击原图放大细读</figcaption>
+    </figure>
+  </div>
+  <div class="case">
+ <div><p class="kicker">原图解读　/　第 8 页</p><h3>图 6 · 更长的历史带来多少收益？</h3><p>左图比较任务成功率，右图比较提示长度。横轴是纳入统计的轨迹步数上限。上限达到 50 步时，MemPrism 的平均提示长度从完整历史的 1,201 个词元降至 797 个，成功率从 31.4% 提升至 41.4%。</p></div>
+ <figure>
+   <button class="original" data-zoom data-label="图 6 · 更长的历史带来多少收益？" aria-label="放大图 6 · 更长的历史带来多少收益？"><img src="../assets/images/memprism-long.webp" alt="图 6 · 更长的历史带来多少收益？" loading="lazy"></button>
+   <figcaption>点击原图放大细读</figcaption>
+ </figure>
+</div>
+
+  <div class="conclusion"><b>结论</b><p>对同一段历史，下一步可能需要回顾先后顺序，也可能只需确认一个选项的最新状态。在 ALFWorld 上，视图策略直接迁移到三种未参与训练的执行模型后，任务成功率均有提升，平均提示词元用量也随之下降。</p></div>
+ </div>
+</section>
+<section id="authors" class="chapter">
+  <div class="wrap citation">
+    <div><p class="kicker">作者与论文</p><h2>MemPrism</h2><span>WWW 2027 · 在审　·　合作作者</span></div>
+    <div>
+      <h3 lang="en">MemPrism: Task-Conditioned Relational Memory Views for Long-Horizon Agents</h3>
+      <p class="authorlist" lang="en">B. Zeng, Z. Chen, Z. Xie, B. Cao, <b>Y. Li</b>, J. Li, Z. Lu, X. Guan, Z. Xiao, R. Qian, J. Song</p>
+      
+      <div class="actions"><a class="chip" href="https://arxiv.org/abs/2608.06745" target="_blank" rel="noopener noreferrer">公开预印本 ↗</a><a class="chip" href="https://github.com/Feld-maxiu/MemPrism" target="_blank" rel="noopener noreferrer">代码 ↗</a><a class="chip" href="#overview">回到导览 ↑</a></div>
+    </div>
+  </div>
+  <div class="wrap pager"><a href="duplexledger.html">← 上一篇 · DuplexLedger</a> <a href="think2listen.html">下一篇 · Think2Listen →</a></div>
+</section>
+<script id="dataset" type="application/json">[{"heading":"网页操作和具身任务各有多少改善？","intro":"固定执行任务的 Qwen2.5-VL-7B-Instruct。Mind2Web 按单步操作是否正确计分，ALFWorld 和 EB-ALFRED 则评估整个任务能否完成。","source":"表 1 · 第 5 页","views":[{"name":"Mind2Web","metric":"操作准确率","direction":"up","rows":[["无外部记忆",8.9],["LangMem",9.4],["MemoryOS",8.6],["MemPrism · SFT",11.2],["MemPrism · SFT+GRPO",12.8]],"unit":"%","decimals":1,"read":"监督微调后为 11.2%，加入 GRPO 后达到 12.8%，比无外部记忆高 3.9 个百分点。"},{"name":"ALFWorld","metric":"任务成功率","direction":"up","rows":[["无外部记忆",33.6],["LangMem",35.8],["MemoryOS",38.5],["MemPrism · SFT",34.3],["MemPrism · SFT+GRPO",41.4]],"unit":"%","decimals":1,"read":"仅用监督微调时，成功率低于 MemoryOS。加入 GRPO 后达到 41.4%，超过 MemoryOS 2.9 个百分点。"},{"name":"EB-ALFRED","metric":"任务成功率","direction":"up","rows":[["无外部记忆",13],["LangMem",15.5],["MemoryOS",14],["MemPrism · SFT",19.5],["MemPrism · SFT+GRPO",22.5]],"unit":"%","decimals":1,"read":"加入 GRPO 后成功率从 19.5% 升至 22.5%，比 LangMem 高 7.0 个百分点。"}]},{"heading":"换成图像，还是动态选择历史？","intro":"在 ALFWorld 上固定任务模型，分别考察历史的组织方式、呈现形式和视图选择策略。图像视图把文字与结构化信息渲染成图，再交给模型阅读。","source":"图 4b–d · 第 7 页","views":[{"name":"组织与呈现","metric":"任务成功率","direction":"up","rows":[["固定 · 文本",30],["固定 · 图像",32.86],["动态 · 文本",37.14],["动态 · 图像",41.43]],"unit":"%","decimals":2,"read":"同样用图像呈现，动态组织比固定组织高 8.57 个百分点。动态组织下，图像又比文本高 4.29 个百分点。"},{"name":"固定关系","metric":"任务成功率","direction":"up","rows":[["操作效果",27.14],["依赖关系",30.71],["实体状态",31.43],["时间顺序",32.86],["MemPrism",41.43]],"unit":"%","decimals":2,"read":"将整套视图配置固定时，按时间顺序回看历史表现最好。动态策略可以随决策步骤切换组织方式。"},{"name":"训练方法","metric":"任务成功率","direction":"up","rows":[["按频率随机选择",30.71],["监督微调",34.29],["监督微调 + GRPO",41.43]],"unit":"%","decimals":2,"read":"随机策略按视图出现的频率抽样。引入任务反馈的策略比单独监督微调高 7.14 个百分点。"}]},{"heading":"更换执行模型后，原来的策略还能用吗？","intro":"在 ALFWorld 上沿用同一份视图策略参数，直接换用另外三种视觉语言模型。每次都与该模型读取完整历史的结果比较，词元用量也在同一模型内计算。","source":"图 7 · 第 8 页","views":[{"name":"Qwen2.5-VL-7B","metric":"任务成功率","direction":"up","rows":[["完整历史",31.43],["MemPrism",41.43]],"unit":"%","decimals":2,"read":"这是训练时配合使用的模型。成功率提升 10.00 个百分点，平均提示词元用量减少 33.65%。"},{"name":"Qwen3-VL-4B","metric":"任务成功率","direction":"up","rows":[["完整历史",39.17],["MemPrism",41.43]],"unit":"%","decimals":2,"read":"替换为 Qwen3-VL-4B 后，成功率提升 2.26 个百分点，平均提示词元用量减少 30.64%。"},{"name":"Qwen2.5-VL-3B","metric":"任务成功率","direction":"up","rows":[["完整历史",16.3],["MemPrism",21.42]],"unit":"%","decimals":2,"read":"用较小的 3B 模型执行任务，成功率提升 5.12 个百分点，平均提示词元用量约减少 43.9%。"},{"name":"MiniCPM-V-2.6","metric":"任务成功率","direction":"up","rows":[["完整历史",14.17],["MemPrism",23.57]],"unit":"%","decimals":2,"read":"成功率提升 9.40 个百分点。与该模型读取完整历史相比，平均提示词元用量减少 48.15%。"}]},{"heading":"轨迹变长后，成功率和提示长度如何变化？","intro":"用 ALFWorld 轨迹的累计步数上限分组，对比完整历史与 MemPrism。成功率来自相应长度范围内的全部轨迹。","source":"图 6 · 第 8 页","views":[{"name":"最多 15 步","metric":"任务成功率","direction":"up","unit":"%","decimals":1,"rows":[["完整历史",16.0],["MemPrism",24.3]],"read":"累计上限为 15 步时，MemPrism 的任务成功率比完整历史高 8.3 个百分点。"},{"name":"最多 50 步","metric":"任务成功率","direction":"up","unit":"%","decimals":1,"rows":[["完整历史",31.4],["MemPrism",41.4]],"read":"当轨迹上限放宽到 50 步，两者的成功率差距扩大到 10.0 个百分点。"},{"name":"50 步内的提示长度","metric":"平均提示词元数","direction":"down","unit":"","decimals":0,"rows":[["完整历史",1201],["MemPrism",797]],"read":"在相同的累计步数范围内，MemPrism 的提示长度平均减少 404 个词元，约为 33.6%。"}]}]</script>
+</main>
+
+<footer class="wrap"><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>李宇轩 · 研究成果</div><span>© 2026 Yuxuan Li</span><a href="../index.html#profile">返回首页 ↑</a></footer>
+<dialog id="directory" aria-labelledby="tocTitle"><div class="dialog-top"><h2 id="tocTitle">论文目录</h2><button aria-label="关闭目录" data-close>×</button></div><div id="tocList"><section><h3>复杂耦合系统的 AI 建模</h3>
+<a class="row" href="veincast.html"><span>01</span>
+              <b>VeinCast</b><small>全球中期天气预报中的气象场动态耦合</small></a>
+<a class="row" href="weathercraft.html"><span>02</span>
+              <b>WeatherCraft</b><small>基于离散表示与强化学习的概率天气预报</small></a>
+<a class="row" href="spanworld.html"><span>03</span>
+              <b>SpanWorld</b><small>天气驱动的植被世界模型与分段推演</small></a>
+<a class="row" href="luniris.html"><span>04</span>
+              <b>Luniris</b><small>融合不同覆盖范围与分辨率的月球遥感观测</small></a>
+<a class="row" href="argussar.html"><span>05</span>
+              <b>ArgusSAR</b><small>复杂场景下的多尺度雷达目标检测</small></a>
+</section>
+<section><h3>智能体与交互</h3>
+<a class="row" href="duplexledger.html"><span>06</span>
+              <b>DuplexLedger</b><small>全双工语音智能体的记忆更新与评测</small></a>
+<a class="row current" aria-current="page" href="memprism.html"><span>07</span>
+              <b>MemPrism</b><small>围绕当前任务组织长程交互记忆</small></a>
+<a class="row" href="think2listen.html"><span>08</span>
+              <b>Think2Listen</b><small>围绕候选答案主动追问音频证据</small></a>
+<a class="row" href="echodistill.html"><span>09</span>
+              <b>EchoDistill</b><small>利用清晰语音指导带噪音频的自蒸馏训练</small></a>
+<a class="row" href="audio-survey.html"><span>10</span>
+              <b>音频大模型综述</b><small>音频大语言模型的泛化能力与可信性</small></a>
+</section>
+<section><h3>更多</h3>
+      <a class="row" href="../index.html#research">在研项目 · 遥感灾害智能体</a>
+      <a class="row" href="../index.html#experience">个人经历</a></section></div></dialog>
+<dialog id="big" aria-labelledby="viewTitle"><div class="dialog-top"><h2 id="viewTitle">论文原图</h2><button class="resize">放大细读</button><button aria-label="关闭原图" data-close>×</button></div><div class="wide-view"><img alt=""></div><p></p></dialog>
+</body>
+</html>
